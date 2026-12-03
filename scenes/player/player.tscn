@@ -4,14 +4,19 @@
 [ext_resource type="Script" uid="uid://mbgkkyj7765x" path="res://scenes/player/scripts/player.gd" id="1_gmlin"]
 [ext_resource type="PackedScene" uid="uid://ce2k3qws65hqp" path="res://scenes/actorbase/NPCTemplate.tscn" id="1_lvxji"]
 [ext_resource type="Script" uid="uid://b8cty3gsv3cvx" path="res://scenes/player/scripts/camera_controller.gd" id="3_gmlin"]
+[ext_resource type="PackedScene" uid="uid://36vsaefavof1" path="res://scenes/actorbase/Hair/HairManual/hair_simple_parted.tscn" id="4_p47bc"]
 
 [node name="Player" unique_id=1122824269 node_paths=PackedStringArray("visual_actor") instance=ExtResource("1_lvxji")]
 script = ExtResource("1_gmlin")
 visual_actor = NodePath("visualroot/MaleBase")
 random_appearance = false
 
-[node name="MaleBase" parent="visualroot" parent_id_path=PackedInt32Array(889019472) index="0" unique_id=1359362017 instance=ExtResource("1_8afob")]
+[node name="MaleBase" parent="visualroot" parent_id_path=PackedInt32Array(889019472) index="0" unique_id=1359362017 node_paths=PackedStringArray("hair") instance=ExtResource("1_8afob")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+hair = [NodePath("Hair_SimpleParted")]
+hair_color = Color(0.27798748, 0.57822174, 0.7938061, 1)
+
+[node name="Hair_SimpleParted" parent="visualroot/MaleBase" index="3" unique_id=270852328 instance=ExtResource("4_p47bc")]
 
 [node name="cameraroot" type="Node3D" parent="." index="5" unique_id=205668325]
 unique_name_in_owner = true

@@ -30,6 +30,17 @@ func generate():
 	if eyebrows:#pass
 		eyebrows.material_overlay = hair_tint
 
+func setup_hair(hair:Array[MeshInstance3D],color:Color):
+	if hair.size()<1:return
+	hair_tint.albedo_color = color
+	for i in hair:
+		if i.get_parent() != gen_skeleton:
+			i.reparent(gen_skeleton)
+		i.signal_connect(self)
+		i.material_overlay=hair_tint
+	if eyebrows:#pass
+		eyebrows.material_overlay = hair_tint
+		
 func hair_swap(new_hair:String ='')->void:
 	if new_hair == hairstyle_name:return
 	hairswap.emit()

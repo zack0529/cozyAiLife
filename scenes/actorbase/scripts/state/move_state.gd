@@ -19,4 +19,4 @@ func physics_update(delta: float) -> void:
 
 func move_blend():
 	var current_point = this_anim_controller.get_move_blend_pos()
-	this_anim_controller.set_move_blend_pos( lerp(current_point,float(this_actor.actor_is_sprinting),0.3) )
+	this_anim_controller.set_move_blend_pos( lerp(current_point,float(this_actor.actor_is_sprinting),0.1) )

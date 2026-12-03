@@ -5,8 +5,7 @@ extends State
 
 func enter_state(actor:NPC):
 	#print(this_actor.name,' midair')
-	#midair_start("Start")
-	anim_travel_to('MidAir2')
+	anim_travel_to('MidAir')
 	if this_actor.actor_is_jumping:
 		#print(this_actor.name,' jump')
 		midair_travel("Jump_Start")
@@ -17,11 +16,10 @@ func enter_state(actor:NPC):
 	this_actor.hold_jump=true
 
 func exit_state():
-	midair_travel("End")
+	midair_travel("Jump_Land")
 	this_actor.hold_jump_timer()
 
 func update(delta: float) -> void:
-	# midair_current_node()
 	if this_actor.is_on_floor():
 		if this_actor.velocity == Vector3.ZERO :
 			switch_state.emit(idle_state)

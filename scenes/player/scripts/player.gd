@@ -6,6 +6,8 @@ extends NPC
 func _ready() -> void:
 	if random_appearance:
 		visual_actor.generate()
+	else:
+		visual_actor.setup_hair()
 
 func _physics_process(delta: float) -> void:
 	move(delta)
@@ -28,6 +30,7 @@ func jump_player(delta:float):
 	if Input.is_action_just_pressed("move_jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		actor_is_jumping=true
+		hold_jump=true
 
 func move_player(delta:float):
 	# Add the gravity. We always want this.
