@@ -6,8 +6,6 @@ extends NPC
 func _ready() -> void:
 	if random_appearance:
 		visual_actor.generate()
-	else:
-		visual_actor.setup_hair()
 
 func _physics_process(delta: float) -> void:
 	move(delta)

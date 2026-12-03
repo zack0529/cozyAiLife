@@ -33,8 +33,6 @@ var actor_is_sprinting = false
 func _ready() -> void:
 	if random_appearance:
 		visual_actor.generate()
-	else: 
-		visual_actor.setup_hair()
 
 func _process(delta: float) -> void:
 	pass

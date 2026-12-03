@@ -30,10 +30,11 @@ func generate():
 	if eyebrows:#pass
 		eyebrows.material_overlay = hair_tint
 
-func setup_hair(hair:Array[MeshInstance3D],color:Color):
+func setup_hair(hair:Array[HairMesh],color:Color):
 	if hair.size()<1:return
-	hair_tint.albedo_color = color
-	for i in hair:
+	hair_color = color
+	hair_tint.albedo_color = hair_color
+	for i:HairMesh in hair:
 		if i.get_parent() != gen_skeleton:
 			i.reparent(gen_skeleton)
 		i.signal_connect(self)
@@ -41,7 +42,7 @@ func setup_hair(hair:Array[MeshInstance3D],color:Color):
 	if eyebrows:#pass
 		eyebrows.material_overlay = hair_tint
 		
-func hair_swap(new_hair:String ='')->void:
+func hair_swap_by_name(new_hair:String ='')->void:
 	if new_hair == hairstyle_name:return
 	hairswap.emit()
 	display_hair_by_name(new_hair)
@@ -56,7 +57,7 @@ func display_hair_random() -> bool :
 	var hairstyle = thishair.ret_children()
 	gen_skeleton.add_child(thishair)
 	#print(hairstyle)
-	for j:MeshInstance3D in hairstyle:
+	for j:HairMesh in hairstyle:
 		if j:
 			#print(i.get_parent())
 			j.reparent(gen_skeleton)
@@ -75,7 +76,7 @@ func display_hair_by_index(i:int) -> bool :
 	var hairstyle = thishair.ret_children()
 	gen_skeleton.add_child(thishair)
 	#print(hairstyle)
-	for j:MeshInstance3D in hairstyle:
+	for j:HairMesh in hairstyle:
 		if j:
 			#print(i.get_parent())
 			j.reparent(gen_skeleton)
@@ -99,7 +100,7 @@ func display_hair_by_name(dispname:String = '') -> bool :
 	var hairstyle = thishair.ret_children()
 	gen_skeleton.add_child(thishair)
 	# we only want the mesh
-	for i:MeshInstance3D in hairstyle:
+	for i:HairMesh in hairstyle:
 		if i:
 			#print(i.get_parent())
 			i.reparent(gen_skeleton)

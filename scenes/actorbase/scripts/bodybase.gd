@@ -3,7 +3,7 @@ extends Node3D
 # A collection of properties to be accessed when needed
 @onready var anim_controller:AnimController = %AnimController
 @onready var hair_manager:HairManager = %HairManager
-@export var hair:Array[MeshInstance3D]
+@export var hair:Array[HairMesh]
 @export var hair_color:Color
 #create actor based on values sent from parent()
 func generate():
