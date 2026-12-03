@@ -24,5 +24,5 @@ func prep_state(actor:NPC):
 	this_anim_controller = this_actor.visual_actor.anim_controller
 
 func anim_travel_to(anim:String):
-	this_anim_controller.anim_playback.travel(anim)
+	this_anim_controller.travel_state(anim)
 	

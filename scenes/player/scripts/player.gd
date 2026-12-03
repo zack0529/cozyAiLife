@@ -8,31 +8,38 @@ func _ready() -> void:
 		visual_actor.generate()
 
 func _physics_process(delta: float) -> void:
+	move(delta)
+
+# override
+func move(delta:float):
 	if player_in_control:
-		movePlayer(delta)
+		move_player(delta)
+		jump_player(delta)
 	else:
-		move(delta)
+		move_NPC(delta)
+		jump_NPC(delta)
 	await wait(time_to_wait)
 	move_and_slide()
+	
+func jump_player(delta:float):
+	# Handle jump.
+	if hold_jump:
+		return
+	if Input.is_action_just_pressed("move_jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+		actor_is_jumping=true
 
-func movePlayer(delta:float):
+func move_player(delta:float):
 	# Add the gravity. We always want this.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	# inputs need to be paused
-	if hold_up:
-		return
 	
-	# Handle jump.
-	if Input.is_action_just_pressed("move_jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
 	
 	# move relative to camera's rotation, not itself
 	var direction := (cameraroot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
+	if direction && !hold_input:
 		
 		actor_is_sprinting = Input.is_action_pressed("sprint")
 		

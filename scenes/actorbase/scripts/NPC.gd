@@ -12,49 +12,56 @@ class_name NPC extends CharacterBody3D
 
 # variables
 @export var SPEED := 5.0
-@export var RUN_SPEED := 10.0
 @export var JUMP_VELOCITY := 4.5
 @export var random_appearance:bool = true
 @export var destination_points:Array[Area3D]
 
 # when movement needs to be paused to match animation
 var time_to_wait=0	
+
 # when inputs needs to be paused
-var hold_up:bool = false
+var hold_input:bool = false
+var hold_jump:bool = false
+# speed of movement
 var current_speed = 0.0
+var RUN_SPEED := SPEED * 1.6
+# for different states
+var actor_is_jumping = false
 var actor_is_sprinting = false
+
 
 func _ready() -> void:
 	if random_appearance:
 		visual_actor.generate()
 	else: pass
-	
 
 func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
-	move(delta)
+	move_NPC(delta)
+	jump_NPC(delta)
 	await wait(time_to_wait)
 	move_and_slide()
 
+# maybe when I figure out
+func jump_NPC(delta): pass
+	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		#velocity.y = JUMP_VELOCITY
+		#actor_is_jumping=true
+
 # NPC will move to nav target	
-func move(delta:float):
+func move_NPC(delta:float):
+	
 	# Add the gravity. We always want this.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	# inputs need to be paused
-	if hold_up:
-		return
-	# Handle jump.
-	#if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		#velocity.y = JUMP_VELOCITY
 	
 	var dest := navagent.get_next_path_position()
 	var loc_pos := dest - global_position
 	var input_dir = loc_pos.normalized()
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.z)).normalized()
-	if direction:
+	if direction && !hold_input:
 		walk_sprint()
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
@@ -76,13 +83,19 @@ func clamp360(current_deg,target_deg)->float:
 	elif val>=full_spin:	val-=full_spin
 	return val
 
+# lerp between walk and sprint speed
 func walk_sprint():
 	if actor_is_sprinting:
 		current_speed = lerp(current_speed,RUN_SPEED,0.5)
 	else:
 		current_speed = lerp(current_speed,SPEED,0.5)
 
+# why can't they just implement a simple wait code
 func wait(i)->void:
 	if i<=0: return
 	await get_tree().create_timer(i).timeout
 	time_to_wait=0
+
+func hold_jump_timer():
+	await get_tree().create_timer(0.3).timeout
+	hold_jump=false

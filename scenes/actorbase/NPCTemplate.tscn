@@ -10,8 +10,6 @@ height = 1.7597656
 
 [node name="NPC" type="CharacterBody3D" unique_id=1122824269]
 script = ExtResource("1_of1ua")
-hairstyle_name = "hair_long"
-hair_color = Color(0.7281321, 0.55982846, 0.17450684, 0.6509804)
 metadata/_custom_type_script = "uid://bico16tvvrfo7"
 
 [node name="visualroot" type="Node3D" parent="." unique_id=889019472]
