@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://xnku8wq18slh"]
+
+[ext_resource type="PackedScene" uid="uid://b1ng34jck3yde" path="res://scenes/actorbase/bodybase/male_base.tscn" id="1_8afob"]
+[ext_resource type="Script" uid="uid://mbgkkyj7765x" path="res://scenes/player/scripts/player.gd" id="1_gmlin"]
+[ext_resource type="PackedScene" uid="uid://ce2k3qws65hqp" path="res://scenes/actorbase/NPCTemplate.tscn" id="1_lvxji"]
+[ext_resource type="Script" uid="uid://b8cty3gsv3cvx" path="res://scenes/player/scripts/camera_controller.gd" id="3_gmlin"]
+
+[node name="Player" unique_id=1122824269 node_paths=PackedStringArray("visual_actor") instance=ExtResource("1_lvxji")]
+script = ExtResource("1_gmlin")
+visual_actor = NodePath("visualroot/MaleBase")
+random_appearance = false
+
+[node name="MaleBase" parent="visualroot" parent_id_path=PackedInt32Array(889019472) index="0" unique_id=1359362017 instance=ExtResource("1_8afob")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="cameraroot" type="Node3D" parent="." index="5" unique_id=205668325]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0)
+script = ExtResource("3_gmlin")
+mouse_sensitivity = 0.5
+maximum_vertical_rotation = 60.0
+minimum_vertical_rotation = -30.0
+
+[node name="cameraoffset" type="SpringArm3D" parent="cameraroot" index="0" unique_id=107822914]
+unique_name_in_owner = true
+collision_mask = 15
+spring_length = 2.5
+
+[node name="Camera3D" type="Camera3D" parent="cameraroot/cameraoffset" index="0" unique_id=1144562280]
+unique_name_in_owner = true

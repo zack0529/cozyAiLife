@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://xnku8wq18slh"]
+
+[ext_resource type="PackedScene" uid="uid://b1ng34jck3yde" path="res://scenes/actor/male_base.tscn" id="1_8afob"]
+[ext_resource type="Script" uid="uid://mbgkkyj7765x" path="res://scenes/player/scripts/player.gd" id="1_gmlin"]
+[ext_resource type="Script" uid="uid://b8cty3gsv3cvx" path="res://scenes/player/scripts/camera_controller.gd" id="3_gmlin"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fnspb"]
+radius = 0.28222656
+height = 1.7597656
+
+[node name="Player" type="CharacterBody3D" unique_id=283775914]
+script = ExtResource("1_gmlin")
+
+[node name="MaleBase" parent="." unique_id=1359362017 instance=ExtResource("1_8afob")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1453619583]
+transform = Transform3D(0.083203055, 0, -0.9965326, 0, 1, 0, 0.9965326, 0, 0.083203055, 0, 0.8896829, 0)
+shape = SubResource("CapsuleShape3D_fnspb")
+
+[node name="cameraroot" type="Node3D" parent="." unique_id=970270581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0)
+script = ExtResource("3_gmlin")
+mouse_sensitivity = 0.01
+maximum_vertical_rotation = 90.0
+minimum_vertical_rotation = -60.0
+
+[node name="cameraoffset" type="Node3D" parent="cameraroot" unique_id=1463503219]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.987)
+
+[node name="Camera3D" type="Camera3D" parent="cameraroot/cameraoffset" unique_id=812155520]
+unique_name_in_owner = true
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -1.3738617e-07, 0, 0)

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bqr63haxjaocg"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fnspb"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tbgi4"]
+transparency = 1
+albedo_color = Color(1, 0.6166667, 0, 0.43529412)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fnspb"]
+
+[node name="DebugPillar" type="Area3D" unique_id=106046237]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1543568177]
+mesh = SubResource("CylinderMesh_fnspb")
+surface_material_override/0 = SubResource("StandardMaterial3D_tbgi4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=891516753]
+shape = SubResource("CylinderShape3D_fnspb")

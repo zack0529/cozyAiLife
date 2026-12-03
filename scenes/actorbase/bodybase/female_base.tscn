@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://djld3vxl5ea6n"]
+
+[ext_resource type="PackedScene" uid="uid://b85ym162ujrra" path="res://Assets/universal base characters/FemaleBase.gltf" id="1_fwu3l"]
+[ext_resource type="Script" uid="uid://b3le1nqfv2t1n" path="res://scenes/actorbase/scripts/bodybase.gd" id="2_1qg2j"]
+[ext_resource type="Script" uid="uid://ccfn07p1lut3t" path="res://scenes/actorbase/Hair/scripts/hair_manager.gd" id="3_sa38b"]
+[ext_resource type="Script" uid="uid://soehd3f2k56r" path="res://scenes/actorbase/Hair/scripts/hair_style.gd" id="4_v6kkh"]
+[ext_resource type="Resource" uid="uid://cm1g0ti8wj13o" path="res://scenes/actorbase/Hair/Hairstyles/hair_long.tres" id="5_v6kkh"]
+[ext_resource type="Resource" uid="uid://dqrwado0mqoj7" path="res://scenes/actorbase/Hair/Hairstyles/hair_buns.tres" id="6_wwgli"]
+[ext_resource type="Resource" uid="uid://b4oav5vmkyo2i" path="res://scenes/actorbase/Hair/Hairstyles/hair_buzzed_female.tres" id="7_kmvma"]
+[ext_resource type="PackedScene" uid="uid://bqrstnwltris4" path="res://scenes/animmaker/anim_controller.tscn" id="8_sa38b"]
+
+[node name="FemaleBase" unique_id=2055476156 instance=ExtResource("1_fwu3l")]
+script = ExtResource("2_1qg2j")
+
+[node name="Armature" parent="." index="0" unique_id=2043566765]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="GeneralSkeleton" parent="Armature" index="0" unique_id=1985048628]
+bones/1/position = Vector3(0.0047393544, 0.8891665, -0.08771378)
+bones/1/rotation = Quaternion(-0.046480075, -0.11588739, -0.0054290295, 0.9921595)
+bones/3/rotation = Quaternion(0.084854305, 0.00011059132, 0.0002579016, 0.99639344)
+bones/4/rotation = Quaternion(0.08485431, 0.0003143942, 0.00025141615, 0.9963933)
+bones/5/rotation = Quaternion(0.49181926, 0.52513945, 0.52773035, -0.45148978)
+bones/6/rotation = Quaternion(-0.048581786, 0.8198093, -0.5704885, 0.009771381)
+bones/7/rotation = Quaternion(0.17421374, -0.66331816, 0.17311653, 0.7068871)
+bones/8/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
+bones/9/rotation = Quaternion(0.6295969, -4.0978193e-08, -4.61936e-06, 0.77692205)
+bones/10/rotation = Quaternion(0.62334186, 2.9802322e-08, -4.261732e-06, 0.78194946)
+bones/11/rotation = Quaternion(0.62334144, -2.2351742e-07, -4.4703484e-06, 0.78194976)
+bones/13/rotation = Quaternion(0.6288943, -0.0297349, -4.470348e-06, 0.7769219)
+bones/14/rotation = Quaternion(0.6227327, -0.02755458, -4.410744e-06, 0.7819494)
+bones/15/rotation = Quaternion(0.6226684, -0.028961532, -4.4703493e-06, 0.78194976)
+bones/17/rotation = Quaternion(0.6630008, -0.044529784, 0.07369417, 0.7436506)
+bones/18/rotation = Quaternion(0.6203661, -0.06229401, 0.015573084, 0.7816796)
+bones/19/rotation = Quaternion(0.62192154, -0.04205184, -4.4703484e-06, 0.78194964)
+bones/21/rotation = Quaternion(0.6291978, -0.022414071, -4.202128e-06, 0.77692205)
+bones/22/rotation = Quaternion(0.6229472, -0.022176376, -4.321337e-06, 0.78194946)
+bones/23/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.7819497)
+bones/25/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
+bones/26/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
+bones/27/rotation = Quaternion(0.5994299, 0.27396563, 0.19463211, 0.7264606)
+bones/29/rotation = Quaternion(0.5439778, -0.47352883, -0.47554132, -0.5037053)
+bones/30/rotation = Quaternion(0.09174392, 0.82510996, -0.5573917, -0.009547046)
+bones/31/rotation = Quaternion(0.2925049, 0.54159313, -0.20442364, 0.7611366)
+bones/32/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
+bones/33/rotation = Quaternion(0.6295971, 3.7252903e-08, 4.172325e-06, 0.7769218)
+bones/34/rotation = Quaternion(0.62334144, 1.825392e-07, 4.470348e-06, 0.7819497)
+bones/35/rotation = Quaternion(0.62334156, 1.00582824e-07, 4.2319293e-06, 0.78194964)
+bones/37/rotation = Quaternion(0.6288947, 0.029734796, 4.351139e-06, 0.77692175)
+bones/38/rotation = Quaternion(0.62273216, 0.027554482, 4.5001507e-06, 0.78194976)
+bones/39/rotation = Quaternion(0.62266874, 0.028961398, 4.3213377e-06, 0.78194946)
+bones/41/rotation = Quaternion(0.6630007, 0.044529956, -0.07369393, 0.7436508)
+bones/42/rotation = Quaternion(0.62036633, 0.06229363, -0.015572906, 0.7816794)
+bones/43/rotation = Quaternion(0.62192184, 0.04205143, 4.4703484e-06, 0.7819494)
+bones/45/rotation = Quaternion(0.6291981, 0.022413792, 4.11272e-06, 0.7769218)
+bones/46/rotation = Quaternion(0.62294656, 0.022176204, 4.470349e-06, 0.7819501)
+bones/47/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
+bones/49/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
+bones/50/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
+bones/51/rotation = Quaternion(0.5994302, -0.2739653, -0.19463223, 0.7264605)
+bones/53/rotation = Quaternion(-0.084854245, -0.00021279689, -0.00026336638, 0.9963933)
+bones/54/rotation = Quaternion(0.06595597, 0.095471986, 0.010549088, 0.9931887)
+bones/55/rotation = Quaternion(-0.0007923763, 0.12733738, 0.9853684, -0.11328662)
+bones/56/rotation = Quaternion(0.017749483, 0.9802398, -0.16215293, 0.11189877)
+bones/57/rotation = Quaternion(-0.09512057, 0.7249113, -0.68221754, 0.0059124143)
+bones/58/rotation = Quaternion(4.664862e-08, 1, 5.9604645e-08, 2.7766912e-08)
+bones/60/rotation = Quaternion(0.000854444, -0.10443872, 0.98700035, 0.12215722)
+bones/61/rotation = Quaternion(-0.035674915, 0.92781174, -0.099129796, -0.3578631)
+bones/62/rotation = Quaternion(0.17177935, 0.6394539, -0.7493925, -0.001200923)
+bones/63/rotation = Quaternion(-6.703263e-08, 1, 8.940697e-08, 2.1454163e-09)
+
+[node name="Eyebrows" parent="Armature/GeneralSkeleton" index="6" unique_id=622209033]
+unique_name_in_owner = true
+
+[node name="HairManager" type="Node" parent="." index="1" unique_id=1807539238]
+unique_name_in_owner = true
+script = ExtResource("3_sa38b")
+hairstyles = Array[ExtResource("4_v6kkh")]([ExtResource("5_v6kkh"), ExtResource("6_wwgli"), ExtResource("7_kmvma")])
+metadata/_custom_type_script = "uid://ccfn07p1lut3t"
+
+[node name="AnimController" parent="." index="2" unique_id=52953779 instance=ExtResource("8_sa38b")]
+unique_name_in_owner = true

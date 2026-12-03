@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ds0c8p0i8j4o"]
+
+[ext_resource type="PackedScene" uid="uid://djld3vxl5ea6n" path="res://scenes/actorbase/bodybase/female_base.tscn" id="1_ba0c6"]
+[ext_resource type="PackedScene" uid="uid://ce2k3qws65hqp" path="res://scenes/actorbase/NPCTemplate.tscn" id="1_s627j"]
+
+[node name="FemaleActor" unique_id=1946038535 node_paths=PackedStringArray("visual_actor") instance=ExtResource("1_s627j")]
+visual_actor = NodePath("visualroot/FemaleBase")
+SPEED = 4.0
+RUN_SPEED = 8.0
+
+[node name="FemaleBase" parent="visualroot" parent_id_path=PackedInt32Array(889019472) index="0" unique_id=2055476156 instance=ExtResource("1_ba0c6")]

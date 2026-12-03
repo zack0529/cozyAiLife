@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Hairstyle" format=3 uid="uid://b4oav5vmkyo2i"]
+
+[ext_resource type="PackedScene" uid="uid://ctak5c7l66scf" path="res://scenes/actorbase/Hair/Hairstyles/hair_buzzed_female_2.tscn" id="1_6ys0j"]
+[ext_resource type="Script" uid="uid://soehd3f2k56r" path="res://scenes/actorbase/Hair/scripts/hair_style.gd" id="2_gaeej"]
+
+[resource]
+script = ExtResource("2_gaeej")
+model = ExtResource("1_6ys0j")
+name = "hair_buzzed_female"
+metadata/_custom_type_script = "uid://soehd3f2k56r"

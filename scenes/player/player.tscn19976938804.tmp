@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://xnku8wq18slh"]
+
+[ext_resource type="PackedScene" uid="uid://b1ng34jck3yde" path="res://scenes/actor/male_base.tscn" id="1_8afob"]
+[ext_resource type="Script" uid="uid://b8cty3gsv3cvx" path="res://scenes/player/camera_controller.gd" id="2_dovo2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fnspb"]
+radius = 0.28222656
+height = 1.7597656
+
+[node name="Player" type="CharacterBody3D" unique_id=283775914]
+
+[node name="MaleBase" parent="." unique_id=1359362017 instance=ExtResource("1_8afob")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1453619583]
+transform = Transform3D(0.083203055, 0, -0.9965326, 0, 1, 0, 0.9965326, 0, 0.083203055, 0, 0.8896829, 0)
+shape = SubResource("CapsuleShape3D_fnspb")
+
+[node name="cameraroot" type="Node3D" parent="." unique_id=1143076306]
+script = ExtResource("2_dovo2")
+
+[node name="cameraoffset" type="Node3D" parent="cameraroot" unique_id=449085393]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3318866, 1.6260228)
+
+[node name="Camera3D" type="Camera3D" parent="cameraroot/cameraoffset" unique_id=929380240]
+transform = Transform3D(1, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0)

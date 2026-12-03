@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c53oryov0f8ar"]
+
+[ext_resource type="PackedScene" uid="uid://ce2k3qws65hqp" path="res://scenes/actorbase/NPCTemplate.tscn" id="1_6br8l"]
+[ext_resource type="PackedScene" uid="uid://b1ng34jck3yde" path="res://scenes/actorbase/bodybase/male_base.tscn" id="2_s0cmq"]
+
+[node name="MaleActor" unique_id=1946038535 node_paths=PackedStringArray("visual_actor") instance=ExtResource("1_6br8l")]
+visual_actor = NodePath("visualroot/MaleBase")
+SPEED = 4.0
+RUN_SPEED = 8.0
+
+[node name="MaleBase" parent="visualroot" parent_id_path=PackedInt32Array(889019472) index="0" unique_id=1359362017 instance=ExtResource("2_s0cmq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

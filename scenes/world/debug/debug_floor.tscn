@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cqydo40f8q84e"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fnspb"]
+size = Vector3(100, 0.001, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fnspb"]
+size = Vector3(100, 0.001, 100)
+
+[node name="DebugFloor" type="StaticBody3D" unique_id=154036176]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1568207008]
+shape = SubResource("BoxShape3D_fnspb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1539228373]
+mesh = SubResource("BoxMesh_fnspb")

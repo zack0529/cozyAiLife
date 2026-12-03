@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://yaperxp00sjh"]
+
+[ext_resource type="Script" uid="uid://ccfn07p1lut3t" path="res://scenes/actorbase/Hair/scripts/hair_manager.gd" id="1_wdg15"]
+
+[node name="HairManager" type="Node" unique_id=702413507]
+script = ExtResource("1_wdg15")
+metadata/_custom_type_script = "uid://ccfn07p1lut3t"

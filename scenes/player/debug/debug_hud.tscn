@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dp2l2p2hcrxxb"]
+
+[ext_resource type="Script" uid="uid://q3ut8f1frr5t" path="res://scenes/player/debug/debug_hud.gd" id="1_jwuoe"]
+
+[node name="DebugHud" type="CanvasLayer" unique_id=1200573970]
+script = ExtResource("1_jwuoe")
+
+[node name="Global Location" type="Label" parent="." unique_id=1031224045]
+offset_right = 148.0
+offset_bottom = 23.0
+text = "GLOBAL LOCATION"
+
+[node name="XYZ" type="Label" parent="Global Location" unique_id=496506593]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 13.0
+offset_top = 23.0
+offset_right = 53.0
+offset_bottom = 98.0
+text = "X:
+Y:
+Z:"
+
+[node name="Model Rotatation" type="Label" parent="." unique_id=643377396]
+offset_left = 163.0
+offset_right = 298.0
+offset_bottom = 23.0
+text = "Model Rotatation"
+
+[node name="Rot" type="Label" parent="Model Rotatation" unique_id=1004897589]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 23.0
+offset_right = 56.0
+offset_bottom = 46.0
+text = "Rot:"

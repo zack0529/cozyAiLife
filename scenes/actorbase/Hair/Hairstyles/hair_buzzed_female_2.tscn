@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ctak5c7l66scf"]
+
+[ext_resource type="PackedScene" uid="uid://0qf615abrtfy" path="res://Assets/universal base characters/hair/Hair_BuzzedFemale.gltf" id="1_usj0h"]
+[ext_resource type="Script" uid="uid://cnev4bo0o4yjd" path="res://scenes/actorbase/Hair/scripts/hair_app.gd" id="2_wglxw"]
+[ext_resource type="Script" uid="uid://cjb8mjnlurq0a" path="res://scenes/actorbase/Hair/scripts/hair_mesh.gd" id="3_fqu5i"]
+
+[node name="Hair_BuzzedFemale2" unique_id=1267470937 instance=ExtResource("1_usj0h")]
+script = ExtResource("2_wglxw")
+
+[node name="Hair_BuzzedFemale" parent="Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(1100888631) index="0" unique_id=1714134892]
+script = ExtResource("3_fqu5i")

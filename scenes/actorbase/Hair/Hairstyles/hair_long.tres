@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Hairstyle" format=3 uid="uid://cm1g0ti8wj13o"]
+
+[ext_resource type="PackedScene" uid="uid://c1hwb0pvrjaqd" path="res://scenes/actorbase/Hair/Hairstyles/hair_long_2.tscn" id="1_xp0o8"]
+[ext_resource type="Script" uid="uid://soehd3f2k56r" path="res://scenes/actorbase/Hair/scripts/hair_style.gd" id="2_qbu8i"]
+
+[resource]
+script = ExtResource("2_qbu8i")
+model = ExtResource("1_xp0o8")
+name = "hair_long"
+metadata/_custom_type_script = "uid://soehd3f2k56r"

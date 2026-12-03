@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Hairstyle" format=3 uid="uid://dqrwado0mqoj7"]
+
+[ext_resource type="PackedScene" uid="uid://b1nkdgja3q33l" path="res://scenes/actorbase/Hair/Hairstyles/hair_buns_2.tscn" id="1_3vyhi"]
+[ext_resource type="Script" uid="uid://soehd3f2k56r" path="res://scenes/actorbase/Hair/scripts/hair_style.gd" id="2_qpm5n"]
+
+[resource]
+script = ExtResource("2_qpm5n")
+model = ExtResource("1_3vyhi")
+name = "hair_buns"
+metadata/_custom_type_script = "uid://soehd3f2k56r"

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bvl6ypcu8o7no"]
+
+[ext_resource type="Script" uid="uid://dpphh0pybwsn7" path="res://scenes/actorbase/scripts/ActorController.gd" id="1_gbsfd"]
+
+[node name="ActorController" type="Node" unique_id=153992356]
+script = ExtResource("1_gbsfd")
+metadata/_custom_type_script = "uid://dpphh0pybwsn7"

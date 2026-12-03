@@ -1,0 +1,54 @@
+extends NPC
+
+@onready var cameraroot:Node3D = %cameraroot
+@onready var player_in_control:bool = true
+
+func _ready() -> void:
+	if random_appearance:
+		visual_actor.generate()
+
+func _physics_process(delta: float) -> void:
+	if player_in_control:
+		movePlayer(delta)
+	else:
+		move(delta)
+	await wait(time_to_wait)
+	move_and_slide()
+
+func movePlayer(delta:float):
+	# Add the gravity. We always want this.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	# inputs need to be paused
+	if hold_up:
+		return
+	
+	# Handle jump.
+	if Input.is_action_just_pressed("move_jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	# Get the input direction and handle the movement/deceleration.
+	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	
+	# move relative to camera's rotation, not itself
+	var direction := (cameraroot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		
+		actor_is_sprinting = Input.is_action_pressed("sprint")
+		
+		walk_sprint()
+		
+		velocity.x = direction.x * current_speed
+		velocity.z = direction.z * current_speed
+		
+		# rotate in direction relative to camera
+		# target rotation needs to be offset by input and extra
+		# need to be done in rads
+		var offset_deg = deg_to_rad(270)
+		var target_deg = cameraroot.rotation.y - input_dir.angle() + offset_deg
+		var current_deg = visualroot.rotation.y
+		visualroot.rotation.y = clamp360(current_deg,target_deg)
+	else:
+		velocity.x = move_toward(velocity.x, 0, current_speed)
+		velocity.z = move_toward(velocity.z, 0, current_speed)
+	

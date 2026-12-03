@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://c1hwb0pvrjaqd"]
+
+[ext_resource type="PackedScene" uid="uid://odngm1em2o05" path="res://Assets/universal base characters/hair/Hair_Long.gltf" id="1_haj3x"]
+[ext_resource type="Script" uid="uid://cnev4bo0o4yjd" path="res://scenes/actorbase/Hair/scripts/hair_app.gd" id="2_2djbp"]
+[ext_resource type="Script" uid="uid://cjb8mjnlurq0a" path="res://scenes/actorbase/Hair/scripts/hair_mesh.gd" id="3_4ma8l"]
+
+[node name="Hair_Long2" unique_id=83787820 instance=ExtResource("1_haj3x")]
+script = ExtResource("2_2djbp")
+
+[node name="Hair_Long" parent="Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(1218855800) index="0" unique_id=492924285]
+script = ExtResource("3_4ma8l")

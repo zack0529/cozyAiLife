@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dr62m2tpp2nsj"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p47bc"]
+size = Vector3(1, 1, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lvxji"]
+size = Vector3(1, 1, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fnspb"]
+albedo_color = Color(0.28059998, 0.31903005, 0.61, 1)
+
+[node name="DebugWall" type="StaticBody3D" unique_id=2106606197]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1267550922]
+shape = SubResource("BoxShape3D_p47bc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1861470380]
+mesh = SubResource("BoxMesh_lvxji")
+surface_material_override/0 = SubResource("StandardMaterial3D_fnspb")

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://b6owqvfyo20si"]
+
+[ext_resource type="Script" uid="uid://6tkqxr2hget1" path="res://scenes/actorbase/scripts/state/state_machine.gd" id="1_865tg"]
+[ext_resource type="Script" uid="uid://f8ld401fvtej" path="res://scenes/actorbase/scripts/state/idle_state.gd" id="2_neoc5"]
+[ext_resource type="Script" uid="uid://c3xmfrs02f3b4" path="res://scenes/actorbase/scripts/state/move_state.gd" id="3_r3dv3"]
+[ext_resource type="Script" uid="uid://buknspvnp001c" path="res://scenes/actorbase/scripts/state/talk_state.gd" id="4_bhdmi"]
+[ext_resource type="Script" uid="uid://c1lfur8dnx7rt" path="res://scenes/actorbase/scripts/state/midair_state.gd" id="5_4txdi"]
+
+[node name="StateMachine" type="Node" unique_id=862631415 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("1_865tg")
+initial_state = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="." unique_id=180803013 node_paths=PackedStringArray("move_state", "midair_state")]
+script = ExtResource("2_neoc5")
+move_state = NodePath("../Move")
+midair_state = NodePath("../MidAir")
+metadata/_custom_type_script = "uid://170puwvwcbwr"
+
+[node name="Move" type="Node" parent="." unique_id=2079049404 node_paths=PackedStringArray("idle_state", "midair_state")]
+script = ExtResource("3_r3dv3")
+idle_state = NodePath("../Idle")
+midair_state = NodePath("../MidAir")
+metadata/_custom_type_script = "uid://170puwvwcbwr"
+
+[node name="Talk" type="Node" parent="." unique_id=1540879114 node_paths=PackedStringArray("idle_state")]
+script = ExtResource("4_bhdmi")
+idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://170puwvwcbwr"
+
+[node name="MidAir" type="Node" parent="." unique_id=1374143330 node_paths=PackedStringArray("move_state", "idle_state")]
+script = ExtResource("5_4txdi")
+move_state = NodePath("../Move")
+idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://170puwvwcbwr"

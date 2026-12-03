@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://oh0d6j3n107h"]
+
+[ext_resource type="PackedScene" uid="uid://xnku8wq18slh" path="res://scenes/player/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://dp2l2p2hcrxxb" path="res://debug_hud.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://ds0c8p0i8j4o" path="res://scenes/actor/femaleactor.tscn" id="3_sugp2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fnspb"]
+size = Vector3(100, 0.001, 100)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fnspb"]
+size = Vector3(100, 0.001, 100)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p47bc"]
+size = Vector3(1, 1, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lvxji"]
+size = Vector3(1, 1, 6)
+
+[node name="Node" type="Node" unique_id=1457348085]
+
+[node name="Player" parent="." unique_id=283775914 instance=ExtResource("1_o5qli")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1390672926]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=520516287]
+shape = SubResource("BoxShape3D_fnspb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=997190610]
+mesh = SubResource("BoxMesh_fnspb")
+
+[node name="DebugHud" parent="." unique_id=1200573970 node_paths=PackedStringArray("actor") instance=ExtResource("2_0wfyh")]
+actor = NodePath("../Player")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=509168211]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 4, 0)
+light_volumetric_fog_energy = 0.0
+light_angular_distance = 30.0
+
+[node name="DirectionalLight3D2" type="DirectionalLight3D" parent="." unique_id=655754931]
+transform = Transform3D(1, 0, 0, 0, 5.960465e-08, -1, 0, 1, 5.960465e-08, 0, -8, 0)
+light_volumetric_fog_energy = 0.0
+light_angular_distance = 30.0
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=522116224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, -1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=2075115877]
+shape = SubResource("BoxShape3D_p47bc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=19865773]
+mesh = SubResource("BoxMesh_lvxji")
+
+[node name="FemaleActor" parent="." unique_id=1946038535 instance=ExtResource("3_sugp2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3)
