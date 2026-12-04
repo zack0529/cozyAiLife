@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bisgerajpf2u7"]
 
 [ext_resource type="PackedScene" uid="uid://do6etbalrxr50" path="res://Assets/universal base characters/hair/Hair_SimpleParted.gltf" id="1_w2qgf"]
-[ext_resource type="Script" uid="uid://cnev4bo0o4yjd" path="res://scenes/actorbase/Hair/scripts/hair_app.gd" id="2_v32w2"]
+[ext_resource type="Script" uid="uid://cnev4bo0o4yjd" path="res://scenes/actorbase/Hair/scripts/hair_parent.gd" id="2_v32w2"]
 [ext_resource type="Script" uid="uid://cjb8mjnlurq0a" path="res://scenes/actorbase/Hair/scripts/hair_mesh.gd" id="3_284yk"]
 
 [node name="Hair_SimpleParted2" unique_id=423464647 instance=ExtResource("1_w2qgf")]

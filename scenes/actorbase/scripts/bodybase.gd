@@ -1,14 +1,17 @@
-extends Node3D
+class_name BodyBase extends Node3D
 
 # A collection of properties to be accessed when needed
 @onready var anim_controller:AnimController = %AnimController
 @onready var hair_manager:HairManager = %HairManager
-@export var hair:Array[HairMesh]
-@export var hair_color:Color
-#create actor based on values sent from parent()
+@export var hair_array:Array[HairMesh]
+
+#randomly generate hair and color
 func generate():
 	hair_manager.generate()
 
-func setup_hair():
-	hair_manager.setup_hair(hair,hair_color)
-	
+func premade():
+	hair_manager.premade(hair_array)
+
+# debug	
+func hairmanager_test_event(event: InputEvent) -> void:
+	hair_manager.test_event(event)

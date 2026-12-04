@@ -4,8 +4,10 @@ extends NPC
 @onready var player_in_control:bool = true
 
 func _ready() -> void:
-	if random_appearance:
-		visual_actor.generate()
+	is_random()
+
+func _process(delta: float) -> void:
+	pass
 
 func _physics_process(delta: float) -> void:
 	move(delta)
@@ -18,7 +20,6 @@ func move(delta:float):
 	else:
 		move_NPC(delta)
 		jump_NPC(delta)
-	await wait(time_to_wait)
 	move_and_slide()
 	
 func jump_player(delta:float):
@@ -60,3 +61,7 @@ func move_player(delta:float):
 		velocity.x = move_toward(velocity.x, 0, current_speed)
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 	
+# debug test
+
+func _input(event:InputEvent):
+	visual_actor.hairmanager_test_event(event)

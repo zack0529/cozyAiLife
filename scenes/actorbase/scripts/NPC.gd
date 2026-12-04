@@ -5,7 +5,7 @@ class_name NPC extends CharacterBody3D
 # execute functions in appropriate moments
 
 # nodes
-@export var visual_actor:Node3D
+@export var visual_actor:BodyBase
 @onready var visualroot:Node3D = %visualroot
 @onready var actorcontroller:ActorController = %ActorController
 @onready var navagent:NavigationAgent3D = %NavigationAgent3D
@@ -16,8 +16,6 @@ class_name NPC extends CharacterBody3D
 @export var random_appearance:bool = true
 @export var destination_points:Array[Area3D]
 
-# when movement needs to be paused to match animation
-var time_to_wait=0	
 
 # when inputs needs to be paused
 var hold_input:bool = false
@@ -31,8 +29,7 @@ var actor_is_sprinting = false
 
 
 func _ready() -> void:
-	if random_appearance:
-		visual_actor.generate()
+	is_random()
 
 func _process(delta: float) -> void:
 	pass
@@ -40,7 +37,6 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	move_NPC(delta)
 	jump_NPC(delta)
-	await wait(time_to_wait)
 	move_and_slide()
 
 # maybe when I figure out
@@ -74,6 +70,13 @@ func move_NPC(delta:float):
 		velocity.x = move_toward(velocity.x, 0, current_speed)
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 
+# is this character supposed to be randomly made
+func is_random():
+	if random_appearance:
+		visual_actor.generate()
+	else:
+		visual_actor.premade()
+
 # clamp 
 func clamp360(current_deg,target_deg)->float:
 	var full_spin = deg_to_rad(360)
@@ -93,7 +96,6 @@ func walk_sprint():
 func wait(i)->void:
 	if i<=0: return
 	await get_tree().create_timer(i).timeout
-	time_to_wait=0
 
 func hold_jump_timer():
 	await get_tree().create_timer(0.3).timeout
