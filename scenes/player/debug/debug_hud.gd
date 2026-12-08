@@ -1,13 +1,14 @@
 extends CanvasLayer
 
-@export var actor:CharacterBody3D
-@onready var visualroot:Node3D = actor.get('visualroot')
-@onready var cameraroot:Node3D = actor.get('cameraroot')
+@onready var actor:NPC = get_parent()
+@onready var visualroot = actor.get_node('visualroot')
+@onready var cameraroot = actor.get_node('cameraroot')
 @onready var XYZ = %XYZ
 @onready var Rot = %Rot
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#print(visual_actor)
+	if !(visualroot || cameraroot):queue_free()
+	if !actor:queue_free()
 	pass # Replace with function body.
 
 

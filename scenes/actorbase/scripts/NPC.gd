@@ -100,3 +100,15 @@ func wait(i)->void:
 func hold_jump_timer():
 	await get_tree().create_timer(0.3).timeout
 	hold_jump=false
+
+func face_target(target:Node3D):
+	if !target:return
+	var dest := target.global_position
+	var loc_pos := dest - global_position
+	var input_dir = loc_pos.normalized()
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.z)).normalized()
+	var current_deg = visualroot.rotation.y
+	var offset_deg = deg_to_rad(270)
+	var target_deg = Vector2(direction.x,-direction.z).angle() + offset_deg
+	visualroot.rotation.y = clamp360(current_deg,target_deg)
+	

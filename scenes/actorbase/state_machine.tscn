@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c3xmfrs02f3b4" path="res://scenes/actorbase/scripts/state/move_state.gd" id="3_r3dv3"]
 [ext_resource type="Script" uid="uid://buknspvnp001c" path="res://scenes/actorbase/scripts/state/talk_state.gd" id="4_bhdmi"]
 [ext_resource type="Script" uid="uid://c1lfur8dnx7rt" path="res://scenes/actorbase/scripts/state/midair_state.gd" id="5_4txdi"]
+[ext_resource type="Script" uid="uid://cwomm28x8dn3b" path="res://scenes/actorbase/scripts/state/interact_state.gd" id="6_whhbe"]
 
 [node name="StateMachine" type="Node" unique_id=862631415 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_865tg")
@@ -31,4 +32,8 @@ metadata/_custom_type_script = "uid://170puwvwcbwr"
 script = ExtResource("5_4txdi")
 move_state = NodePath("../Move")
 idle_state = NodePath("../Idle")
+metadata/_custom_type_script = "uid://170puwvwcbwr"
+
+[node name="Interact" type="Node" parent="." unique_id=823986054]
+script = ExtResource("6_whhbe")
 metadata/_custom_type_script = "uid://170puwvwcbwr"

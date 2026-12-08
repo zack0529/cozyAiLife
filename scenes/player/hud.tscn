@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dyattmrqr4ctu"]
+
+[ext_resource type="Script" uid="uid://tl7sxx8d6lnr" path="res://scenes/player/scripts/hud.gd" id="1_qpsba"]
+
+[node name="DebugHUD" type="Control" unique_id=1276827360]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1_qpsba")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=796432369]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Global Location" type="Label" parent="." unique_id=452597359]
+layout_mode = 0
+offset_right = 148.0
+offset_bottom = 23.0
+text = "GLOBAL LOCATION"
+
+[node name="XYZ" type="Label" parent="Global Location" unique_id=543901006]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 3.0
+offset_top = 24.0
+offset_right = 43.0
+offset_bottom = 99.0
+text = "X:
+Y:
+Z:"
+
+[node name="Model Rotatation" type="Label" parent="." unique_id=851531240]
+layout_mode = 0
+offset_left = 163.0
+offset_right = 298.0
+offset_bottom = 23.0
+text = "Model Rotatation"
+
+[node name="Rot" type="Label" parent="Model Rotatation" unique_id=218245506]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 1.0
+offset_top = 23.0
+offset_right = 41.0
+offset_bottom = 46.0
+text = "Rot:"
+
+[node name="State" type="Label" parent="." unique_id=92774838]
+layout_mode = 0
+offset_left = 309.0
+offset_top = 1.0
+offset_right = 349.0
+offset_bottom = 24.0
+text = "Active State"
+
+[node name="ActiveState" type="Label" parent="State" unique_id=1475475096]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -3.0
+offset_top = 25.0
+offset_right = 37.0
+offset_bottom = 48.0

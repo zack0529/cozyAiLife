@@ -19,6 +19,8 @@ func update(delta: float) -> void:
 func physics_update(delta: float) -> void:
 	pass
 
+
+# shouldn't be overridden in most cases
 func prep_state(actor:NPC):
 	this_actor = actor
 	this_anim_controller = this_actor.visual_actor.anim_controller

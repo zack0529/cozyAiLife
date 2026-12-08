@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	pass
 
 func clearnav():
-	navagent.target_position=thisNPC.global_position
+	navagent.target_position = thisNPC.global_position
 	
 func navto():
 	navagent.target_position = navigation_point.position

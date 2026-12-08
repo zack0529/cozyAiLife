@@ -1,0 +1,42 @@
+extends Control
+
+@onready var actor:NPC = get_parent()
+@onready var visualroot = actor.get_node('visualroot')
+@onready var cameraroot = actor.get_node('cameraroot')
+@onready var statemachine:StateMachine = actor.get_node('StateMachine')
+@onready var XYZ = %XYZ
+@onready var Rot = %Rot
+@onready var activestate = %ActiveState
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if !(visualroot || cameraroot):queue_free()
+	if !actor:queue_free()
+	if !statemachine:queue_free()
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	disp_global_location()
+	disp_model_rotation()
+	disp_active_state()
+
+func disp_global_location():
+	XYZ.text = str(
+		'X: ', snap_to(actor.global_position.x),'\n',
+		'Y: ', snap_to(actor.global_position.y),'\n',
+		'Z: ', snap_to(actor.global_position.z),'\n'
+	)
+func disp_model_rotation():
+	Rot.text = str(
+		'visualRot: ', snap_to(visualroot.rotation_degrees.y), '\n',
+		'cameraRot: ', snap_to(cameraroot.rotation_degrees.y)
+	)
+
+func disp_active_state():
+	activestate.text = str(
+		statemachine.active_state.name
+	)
+
+func snap_to(val):
+	return snapped(val,0.001)

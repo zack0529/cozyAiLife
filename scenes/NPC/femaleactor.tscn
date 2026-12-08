@@ -6,6 +6,5 @@
 [node name="FemaleActor" unique_id=1946038535 node_paths=PackedStringArray("visual_actor") instance=ExtResource("1_s627j")]
 visual_actor = NodePath("visualroot/FemaleBase")
 SPEED = 4.0
-RUN_SPEED = 8.0
 
 [node name="FemaleBase" parent="visualroot" parent_id_path=PackedInt32Array(889019472) index="0" unique_id=2055476156 instance=ExtResource("1_ba0c6")]
