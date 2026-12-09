@@ -1,7 +1,7 @@
 extends NPC
 
 @onready var cameraroot:Node3D = %cameraroot
-@onready var player_in_control:bool = true
+var player_in_control:bool = true
 
 func _ready() -> void:
 	is_random()
@@ -10,6 +10,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	interact()
 	move(delta)
 
 # override
@@ -21,6 +22,12 @@ func move(delta:float):
 		move_NPC(delta)
 		jump_NPC(delta)
 	move_and_slide()
+
+func interact():
+	if player_in_control:
+		interact_target_player()
+	else:
+		interact_target_NPC()
 	
 func jump_player(delta:float):
 	# Handle jump.
@@ -35,6 +42,11 @@ func move_player(delta:float):
 	# Add the gravity. We always want this.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	
+	if hold_input:
+		velocity.x = move_toward(velocity.x, 0, current_speed)
+		velocity.z = move_toward(velocity.z, 0, current_speed)
+		return
 	
 	# Get the input direction and handle the movement/deceleration.
 	var input_dir := Input.get_vector("move_left", "move_right", "move_up", "move_down")
@@ -60,8 +72,23 @@ func move_player(delta:float):
 	else:
 		velocity.x = move_toward(velocity.x, 0, current_speed)
 		velocity.z = move_toward(velocity.z, 0, current_speed)
+
+func interact_target_player():
+	if !is_on_floor():return
+	if Input.is_action_just_pressed("interact") && !current_target:
+		if current_interactable_npc.size() < 1:return
+		current_target = current_interactable_npc[0]
+		actor_is_interacting=true
+	if current_target:
+		face_target(current_target)
 	
 # debug test
 
 func _input(event:InputEvent):
 	visual_actor.hairmanager_test_event(event)
+
+func _on_detect_npc_body_entered(body: Node3D) -> void:
+	if get_parent() == body:return
+	print(body.name)
+	
+	

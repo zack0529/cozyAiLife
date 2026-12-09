@@ -7,6 +7,7 @@ extends Control
 @onready var XYZ = %XYZ
 @onready var Rot = %Rot
 @onready var activestate = %ActiveState
+@onready var npcarray = %NPCArray
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if !(visualroot || cameraroot):queue_free()
@@ -20,6 +21,7 @@ func _process(delta: float) -> void:
 	disp_global_location()
 	disp_model_rotation()
 	disp_active_state()
+	disp_interactable_NPCArray()
 
 func disp_global_location():
 	XYZ.text = str(
@@ -36,6 +38,15 @@ func disp_model_rotation():
 func disp_active_state():
 	activestate.text = str(
 		statemachine.active_state.name
+	)
+
+func disp_interactable_NPCArray():
+	var names = []
+	var t = actor.current_interactable_npc
+	for i in t:
+		names.append(i.name)
+	npcarray.text = str(
+		names
 	)
 
 func snap_to(val):

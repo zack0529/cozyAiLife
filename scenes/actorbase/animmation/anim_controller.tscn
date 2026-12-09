@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://bqrstnwltris4"]
+
+[ext_resource type="Script" uid="uid://d2ha48poawhuq" path="res://scenes/actorbase/scripts/anim_controller.gd" id="1_gxds4"]
+[ext_resource type="AnimationLibrary" uid="uid://dxgqtfh7nlxia" path="res://Assets/universal Animation Library/UAL1_Standard.glb" id="2_0dg1k"]
+[ext_resource type="AnimationLibrary" uid="uid://cgb2rvwp8gfyv" path="res://Assets/universal Animation Library/UAL2_Standard.glb" id="3_wphdb"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l1yol"]
+animation = &"UAL1_Standard/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t8fo6"]
+animation = &"UAL2_Standard/Idle_FoldArms"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jby7b"]
+animation = &"UAL1_Standard/Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8r4vy"]
+animation = &"UAL1_Standard/Hit_Head"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e3mio"]
+animation = &"UAL2_Standard/Idle_No"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_qmoav"]
+animation = &"UAL1_Standard/Idle_Talking"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3kr8y"]
+animation = &"UAL2_Standard/Yes"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_aqotf"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_af6sr"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_qnb84"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1jux4"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7xcok"]
+xfade_time = 0.4
+break_loop_at_end = true
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0ixvg"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lsy12"]
+xfade_time = 0.2
+break_loop_at_end = true
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_exhju"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_vwxqn"]
+xfade_time = 0.4
+break_loop_at_end = true
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xl8vg"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_cmv8m"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_u4b5i"]
+state_machine_type = 1
+states/FoldArms/node = SubResource("AnimationNodeAnimation_t8fo6")
+states/FoldArms/position = Vector2(370, 228)
+states/Idle/node = SubResource("AnimationNodeAnimation_jby7b")
+states/Idle/position = Vector2(345, 86)
+states/Laugh/node = SubResource("AnimationNodeAnimation_8r4vy")
+states/Laugh/position = Vector2(492, -24)
+states/No/node = SubResource("AnimationNodeAnimation_e3mio")
+states/No/position = Vector2(503, 205)
+states/Start/position = Vector2(157, -109)
+states/Talk/node = SubResource("AnimationNodeAnimation_qmoav")
+states/Talk/position = Vector2(528, 107)
+states/Yes/node = SubResource("AnimationNodeAnimation_3kr8y")
+states/Yes/position = Vector2(528, 35)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_aqotf"), "Idle", "Talk", SubResource("AnimationNodeStateMachineTransition_af6sr"), "Idle", "Yes", SubResource("AnimationNodeStateMachineTransition_qnb84"), "Yes", "Idle", SubResource("AnimationNodeStateMachineTransition_1jux4"), "Talk", "Idle", SubResource("AnimationNodeStateMachineTransition_7xcok"), "Idle", "No", SubResource("AnimationNodeStateMachineTransition_0ixvg"), "No", "Idle", SubResource("AnimationNodeStateMachineTransition_lsy12"), "Idle", "FoldArms", SubResource("AnimationNodeStateMachineTransition_exhju"), "FoldArms", "Idle", SubResource("AnimationNodeStateMachineTransition_vwxqn"), "Idle", "Laugh", SubResource("AnimationNodeStateMachineTransition_xl8vg"), "Laugh", "Idle", SubResource("AnimationNodeStateMachineTransition_cmv8m")]
+graph_offset = Vector2(-271, -132)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5i7wv"]
+animation = &"UAL1_Standard/Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h8kdw"]
+animation = &"UAL1_Standard/Jump_Land"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = false
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hdfbd"]
+animation = &"UAL1_Standard/Jump_Start"
+use_custom_timeline = true
+timeline_length = 1.0
+stretch_time_scale = false
+start_offset = 0.0
+loop_mode = 0
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_tqcrk"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xxpoe"]
+xfade_time = 0.2
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_7lqhf"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5i7wv"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sdpu3"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_0jy3f"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_2gt1s"]
+state_machine_type = 1
+states/End/position = Vector2(874, 58)
+states/Jump/node = SubResource("AnimationNodeAnimation_5i7wv")
+states/Jump/position = Vector2(413, 110)
+states/Jump_Land/node = SubResource("AnimationNodeAnimation_h8kdw")
+states/Jump_Land/position = Vector2(617, -80)
+states/Jump_Start/node = SubResource("AnimationNodeAnimation_hdfbd")
+states/Jump_Start/position = Vector2(194, -80)
+states/Start/position = Vector2(-31, 41)
+transitions = ["Jump", "Jump_Land", SubResource("AnimationNodeStateMachineTransition_tqcrk"), "Jump_Start", "Jump", SubResource("AnimationNodeStateMachineTransition_xxpoe"), "Start", "Jump_Start", SubResource("AnimationNodeStateMachineTransition_7lqhf"), "Start", "Jump", SubResource("AnimationNodeStateMachineTransition_5i7wv"), "Jump_Land", "End", SubResource("AnimationNodeStateMachineTransition_sdpu3"), "Jump_Start", "Jump_Land", SubResource("AnimationNodeStateMachineTransition_0jy3f")]
+graph_offset = Vector2(-48, -172)
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h5e37"]
+animation = &"UAL1_Standard/Sprint"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_hvnw1"]
+animation = &"UAL1_Standard/Walk"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_rq325"]
+min_space = 0.0
+snap = 1.0
+blend_point_0/node = SubResource("AnimationNodeAnimation_h5e37")
+blend_point_0/pos = 1.0
+blend_point_0/name = &"Run"
+blend_point_1/node = SubResource("AnimationNodeAnimation_hvnw1")
+blend_point_1/pos = 0.0
+blend_point_1/name = &"Walk"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gwwqp"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4eqn6"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bo1b8"]
+xfade_time = 0.2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_s62so"]
+xfade_time = 0.5
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_sktbu"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bm3br"]
+xfade_time = 0.5
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_n8u08"]
+xfade_time = 0.3
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fd0lq"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_47yti"]
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hdfbd"]
+states/Idle/node = SubResource("AnimationNodeAnimation_l1yol")
+states/Idle/position = Vector2(448, 82)
+states/Interact/node = SubResource("AnimationNodeStateMachine_u4b5i")
+states/Interact/position = Vector2(505, -48)
+states/MidAir/node = SubResource("AnimationNodeStateMachine_2gt1s")
+states/MidAir/position = Vector2(583, 230)
+states/Move/node = SubResource("AnimationNodeBlendSpace1D_rq325")
+states/Move/position = Vector2(347, 230)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_gwwqp"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_4eqn6"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_bo1b8"), "MidAir", "Move", SubResource("AnimationNodeStateMachineTransition_s62so"), "Move", "MidAir", SubResource("AnimationNodeStateMachineTransition_sktbu"), "MidAir", "Idle", SubResource("AnimationNodeStateMachineTransition_bm3br"), "Idle", "MidAir", SubResource("AnimationNodeStateMachineTransition_n8u08"), "Idle", "Interact", SubResource("AnimationNodeStateMachineTransition_fd0lq"), "Interact", "Idle", SubResource("AnimationNodeStateMachineTransition_47yti")]
+graph_offset = Vector2(170, -116)
+
+[node name="AnimController" type="AnimationTree" unique_id=1430377390]
+root_node = NodePath(".")
+tree_root = SubResource("AnimationNodeStateMachine_hdfbd")
+anim_player = NodePath("AnimationPlayer")
+parameters/Move/blend_position = -0.000984252
+script = ExtResource("1_gxds4")
+metadata/_custom_type_script = "uid://d2ha48poawhuq"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1066201659]
+libraries/UAL1_Standard = ExtResource("2_0dg1k")
+libraries/UAL2_Standard = ExtResource("3_wphdb")

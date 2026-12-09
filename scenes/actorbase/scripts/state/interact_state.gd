@@ -1,7 +1,7 @@
 extends State
 
 func enter_state(actor:NPC):
-	pass
+	anim_travel_to('')
 
 func exit_state():
 	pass

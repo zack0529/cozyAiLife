@@ -11,4 +11,8 @@ func _process(delta: float) -> void:
 
 func ret_children():
 	var t = %GeneralSkeleton
-	return t.get_children()
+	var hairmesh_arr = []
+	for i in t.get_children():
+		if i is HairMesh:
+			hairmesh_arr.append(i)
+	return hairmesh_arr

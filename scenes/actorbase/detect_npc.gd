@@ -1,11 +1,18 @@
 class_name DetectNPC extends Area3D
 
+@onready var thisbody:NPC = get_parent()
+
 func _physics_process(delta: float) -> void:
 	pass
+	return_bodies()
 
 func _process(delta: float) -> void:
 	pass
 
-func _on_body_entered(body: Node3D) -> void:
-	if get_parent() == body:return
-	print(body.name)
+func return_bodies():
+	var ret_NPC:Array[NPC] = []
+	for i in get_overlapping_bodies():
+		if i is NPC:
+			ret_NPC.append(i)
+	thisbody.npc_detection(ret_NPC)
+	#return get_overlapping_bodies()

@@ -127,7 +127,7 @@ func premade(hair_array:Array[HairMesh]):
 	else:
 		eyebrow_tint = eyebrows.material_overlay
 	
-
+# debug
 func test_event(event: InputEvent) -> void:
 	if event.is_action_pressed("hair_swap"):
 		color_swap(Color(1.0,1.0,1.0,1.0))

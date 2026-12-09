@@ -11,10 +11,11 @@
 script = ExtResource("1_865tg")
 initial_state = NodePath("Idle")
 
-[node name="Idle" type="Node" parent="." unique_id=180803013 node_paths=PackedStringArray("move_state", "midair_state")]
+[node name="Idle" type="Node" parent="." unique_id=180803013 node_paths=PackedStringArray("move_state", "midair_state", "interact_state")]
 script = ExtResource("2_neoc5")
 move_state = NodePath("../Move")
 midair_state = NodePath("../MidAir")
+interact_state = NodePath("../Interact")
 metadata/_custom_type_script = "uid://170puwvwcbwr"
 
 [node name="Move" type="Node" parent="." unique_id=2079049404 node_paths=PackedStringArray("idle_state", "midair_state")]

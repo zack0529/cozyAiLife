@@ -4,13 +4,10 @@ extends State
 @export var idle_state:State
 
 func enter_state(actor:NPC):
-	#print(this_actor.name,' midair')
 	anim_travel_to('MidAir')
 	if this_actor.actor_is_jumping:
-		#print(this_actor.name,' jump')
 		midair_travel("Jump_Start")
 	else:
-		#print(this_actor.name,' fall')
 		midair_travel("Jump")
 	this_actor.actor_is_jumping=false
 	this_actor.hold_jump=true
