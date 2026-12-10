@@ -179,8 +179,10 @@ xfade_time = 0.5
 xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fd0lq"]
+xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_47yti"]
+xfade_time = 0.3
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_hdfbd"]
 states/Idle/node = SubResource("AnimationNodeAnimation_l1yol")
@@ -192,9 +194,9 @@ states/MidAir/position = Vector2(583, 230)
 states/Move/node = SubResource("AnimationNodeBlendSpace1D_rq325")
 states/Move/position = Vector2(347, 230)
 transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_gwwqp"), "Move", "Idle", SubResource("AnimationNodeStateMachineTransition_4eqn6"), "Idle", "Move", SubResource("AnimationNodeStateMachineTransition_bo1b8"), "MidAir", "Move", SubResource("AnimationNodeStateMachineTransition_s62so"), "Move", "MidAir", SubResource("AnimationNodeStateMachineTransition_sktbu"), "MidAir", "Idle", SubResource("AnimationNodeStateMachineTransition_bm3br"), "Idle", "MidAir", SubResource("AnimationNodeStateMachineTransition_n8u08"), "Idle", "Interact", SubResource("AnimationNodeStateMachineTransition_fd0lq"), "Interact", "Idle", SubResource("AnimationNodeStateMachineTransition_47yti")]
-graph_offset = Vector2(170, -116)
+graph_offset = Vector2(54, -100)
 
-[node name="AnimController" type="AnimationTree" unique_id=1430377390]
+[node name="AnimController" type="AnimationTree" unique_id=330723261]
 root_node = NodePath(".")
 tree_root = SubResource("AnimationNodeStateMachine_hdfbd")
 anim_player = NodePath("AnimationPlayer")
@@ -202,6 +204,6 @@ parameters/Move/blend_position = -0.000984252
 script = ExtResource("1_gxds4")
 metadata/_custom_type_script = "uid://d2ha48poawhuq"
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1066201659]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1281166419]
 libraries/UAL1_Standard = ExtResource("2_0dg1k")
 libraries/UAL2_Standard = ExtResource("3_wphdb")

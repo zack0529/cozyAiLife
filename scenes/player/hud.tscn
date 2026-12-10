@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://tl7sxx8d6lnr" path="res://scenes/player/scripts/hud.gd" id="1_qpsba"]
 
-[node name="DebugHUD" type="Control" unique_id=1276827360]
+[node name="HUD" type="Control" unique_id=1276827360]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

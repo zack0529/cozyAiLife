@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://b2oh6bdtgllgo"]
+
+[ext_resource type="Texture2D" uid="uid://b7u3w88a8gi0d" path="res://Assets/universal base characters/MaleTexture/T_Superhero_Male_Dark.png" id="1_gso1x"]
+[ext_resource type="Texture2D" uid="uid://bge58hib11bag" path="res://Assets/universal base characters/MaleTexture/T_Superhero_Male_Roughness.png" id="2_3arrv"]
+[ext_resource type="Texture2D" uid="uid://cmmvs50icj63u" path="res://Assets/universal base characters/MaleTexture/T_Superhero_Male_Normal.png" id="3_i0st5"]
+
+[resource]
+resource_name = "MI_Superhero_Male.001"
+cull_mode = 2
+albedo_texture = ExtResource("1_gso1x")
+metallic_texture = ExtResource("2_3arrv")
+metallic_texture_channel = 2
+roughness_texture = ExtResource("2_3arrv")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = -0.5
+normal_texture = ExtResource("3_i0st5")
+metadata/_gltf_primary_texture_coord = 0

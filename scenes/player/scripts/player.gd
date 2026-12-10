@@ -77,7 +77,12 @@ func interact_target_player():
 	if !is_on_floor():return
 	if Input.is_action_just_pressed("interact") && !current_target:
 		if current_interactable_npc.size() < 1:return
+		# first in array for now. need to create an algorithm for it
 		current_target = current_interactable_npc[0]
+		# look at me
+		current_target.actor_is_interacting = true
+		current_target.current_target = self
+		#
 		actor_is_interacting=true
 	if current_target:
 		face_target(current_target)

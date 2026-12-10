@@ -35,6 +35,7 @@ move_state = NodePath("../Move")
 idle_state = NodePath("../Idle")
 metadata/_custom_type_script = "uid://170puwvwcbwr"
 
-[node name="Interact" type="Node" parent="." unique_id=823986054]
+[node name="Interact" type="Node" parent="." unique_id=823986054 node_paths=PackedStringArray("idle_state")]
 script = ExtResource("6_whhbe")
+idle_state = NodePath("../Idle")
 metadata/_custom_type_script = "uid://170puwvwcbwr"

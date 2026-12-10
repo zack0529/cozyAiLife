@@ -96,10 +96,14 @@ func face_target(target:NPC):
 	var offset_deg = deg_to_rad(270)
 	var target_deg = Vector2(direction.x,-direction.z).angle() + offset_deg
 	visualroot.rotation.y = clamp360(current_deg,target_deg)
+
+func free_target():
+	current_target=null
 	
 func interact_target_NPC():
 	if !is_on_floor():return
 	if !current_target:return
+	face_target(current_target)
 	actor_is_interacting=true
 	
 

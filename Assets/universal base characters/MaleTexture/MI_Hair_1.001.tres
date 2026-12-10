@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c6wvmh5vot3hk"]
+
+[ext_resource type="Texture2D" uid="uid://bqdwf205hlx3j" path="res://Assets/universal base characters/MaleTexture/T_Hair_1_BaseColor.png" id="1_yn2sp"]
+
+[resource]
+resource_name = "MI_Hair_1.001"
+cull_mode = 2
+albedo_texture = ExtResource("1_yn2sp")
+roughness = 0.82272726
+metadata/_gltf_primary_texture_coord = 0

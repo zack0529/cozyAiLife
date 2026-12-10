@@ -122,6 +122,8 @@ func premade(hair_array:Array[HairMesh]):
 		i.signal_connect(self)
 		if !i.material_overlay:
 			i.material_overlay = hair_tint
+		else:
+			hair_tint = i.material_overlay
 	if !eyebrows.material_overlay:
 		eyebrows.material_overlay = eyebrow_tint
 	else:

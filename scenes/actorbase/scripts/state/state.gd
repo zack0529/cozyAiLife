@@ -28,3 +28,4 @@ func prep_state(actor:NPC):
 func anim_travel_to(anim:String):
 	this_anim_controller.travel_state(anim)
 	
+	
