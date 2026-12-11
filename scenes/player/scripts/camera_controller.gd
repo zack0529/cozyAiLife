@@ -2,6 +2,7 @@ extends Node3D
 
 #exported var
 @export var mouse_sensitivity:float
+@export var controller_sensitivity:float
 @export var maximum_vertical_rotation:float
 @export var minimum_vertical_rotation:float
 @export var invert_x:bool
@@ -9,6 +10,7 @@ extends Node3D
 
 #internal var
 var m_sens:float
+var c_sens:float
 var min_limit_x:float
 var max_limit_x:float
 var inv_x:bool
@@ -17,6 +19,7 @@ var inv_y:bool
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	m_sens = mouse_sensitivity
+	c_sens = controller_sensitivity
 	min_limit_x = minimum_vertical_rotation
 	max_limit_x = maximum_vertical_rotation
 	inv_x = invert_x
@@ -26,19 +29,28 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	var input_dir := Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down")
-	input_dir = input_dir.normalized()
-	rotate_from_vector(input_dir)
+	controller_control()
+	
 	
 func _physics_process(delta: float) -> void:
 	pass
 
 func _input(event: InputEvent) -> void:
+	mouse_control(event)
+
+func mouse_control(event:InputEvent):
+	var free_mouse = Input.mouse_mode != Input.MOUSE_MODE_CAPTURED
+	var lmb_free = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	if free_mouse && !lmb_free: return
 	if event is InputEventMouseMotion:
 		var viewport_transform: Transform2D = get_tree().root.get_final_transform()
 		var mouse_motion = event.xformed_by(viewport_transform).relative
 		rotate_from_vector(mouse_motion * m_sens)
-	
+
+func controller_control():
+	var input_dir := Input.get_vector("camera_left", "camera_right", "camera_up", "camera_down")
+	input_dir = input_dir.normalized()
+	rotate_from_vector(input_dir*c_sens)	
 
 func rotate_from_vector(vector : Vector2) -> void:
 	#rotate cam by the vector's amount, and clamp the rotation between max up and max down values

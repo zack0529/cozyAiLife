@@ -19,6 +19,9 @@ func update(delta: float) -> void:
 func physics_update(delta: float) -> void:
 	pass
 
+# override just in case
+func act():pass
+func react(reactlevel:int=0):pass
 
 # shouldn't be overridden in most cases
 func prep_state(actor:NPC):
@@ -27,5 +30,4 @@ func prep_state(actor:NPC):
 
 func anim_travel_to(anim:String):
 	this_anim_controller.travel_state(anim)
-	
-	
+		

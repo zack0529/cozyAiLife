@@ -31,7 +31,7 @@ func interact():
 	
 func jump_player(delta:float):
 	# Handle jump.
-	if hold_jump:
+	if hold_jump || hold_input:
 		return
 	if Input.is_action_just_pressed("move_jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
@@ -82,8 +82,8 @@ func interact_target_player():
 		# look at me
 		current_target.actor_is_interacting = true
 		current_target.current_target = self
-		#
 		actor_is_interacting=true
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if current_target:
 		face_target(current_target)
 	
@@ -93,7 +93,8 @@ func _input(event:InputEvent):
 	visual_actor.hairmanager_test_event(event)
 
 func _on_detect_npc_body_entered(body: Node3D) -> void:
-	if get_parent() == body:return
-	print(body.name)
+	pass
+	#if get_parent() == body:return
+	#print(body.name)
 	
 	

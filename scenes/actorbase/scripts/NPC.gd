@@ -130,8 +130,8 @@ func walk_sprint():
 		current_speed = lerp(current_speed,SPEED,0.5)
 
 # why can't they just implement a simple wait code
-func wait(i)->void:
-	if i<=0: return
+func wait(i:float=0.3)->void:
+	if i<=0: i=0.3
 	await get_tree().create_timer(i).timeout
 
 func hold_jump_timer():

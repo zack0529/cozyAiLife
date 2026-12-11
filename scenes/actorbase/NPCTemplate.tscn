@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://bico16tvvrfo7" path="res://scenes/actorbase/scripts/NPC.gd" id="1_of1ua"]
 [ext_resource type="PackedScene" uid="uid://b6owqvfyo20si" path="res://scenes/actorbase/state_machine.tscn" id="2_hs7gc"]
 [ext_resource type="Script" uid="uid://dpphh0pybwsn7" path="res://scenes/actorbase/scripts/ActorController.gd" id="3_of1ua"]
-[ext_resource type="Script" uid="uid://dp6kk64dwbaj" path="res://scenes/actorbase/detect_npc.gd" id="4_hs7gc"]
+[ext_resource type="Script" uid="uid://dp6kk64dwbaj" path="res://scenes/actorbase/scripts/detect_npc.gd" id="4_hs7gc"]
+[ext_resource type="Script" uid="uid://b3j2nrcxexy6s" path="res://scenes/actorbase/scripts/chat_me.gd" id="5_k8hcv"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u4npu"]
 radius = 0.28222656
@@ -48,5 +49,8 @@ script = ExtResource("4_hs7gc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectNPC" unique_id=1835398358]
 shape = SubResource("CylinderShape3D_of1ua")
+
+[node name="ChatMe" type="Node" parent="." unique_id=1159897057]
+script = ExtResource("5_k8hcv")
 
 [connection signal="body_entered" from="DetectNPC" to="." method="_on_detect_npc_body_entered"]

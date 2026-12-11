@@ -14,6 +14,7 @@ var active_state:State:
 func _ready() -> void:
 	for child_state:State in get_children():
 		child_state.switch_state.connect(change_state)
+		child_state.prep_state(actor)
 	change_state(initial_state)
 
 func change_state(next_state:State):
@@ -21,7 +22,6 @@ func change_state(next_state:State):
 	if !next_state:return
 	if active_state: active_state.exit_state()
 	active_state = next_state
-	active_state.prep_state(actor)
 	active_state.enter_state(actor)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

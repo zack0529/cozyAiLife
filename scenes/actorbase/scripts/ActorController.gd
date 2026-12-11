@@ -35,3 +35,11 @@ func global_timeout():
 	navigation_point = nav_point[0]
 	navto()
 	pass
+
+
+
+func act():
+	statemachine.active_state.act()
+
+func react(level:int=0):
+	statemachine.active_state.react(level)
