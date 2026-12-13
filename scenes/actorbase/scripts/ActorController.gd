@@ -10,6 +10,7 @@ class_name ActorController extends Node
 @onready var nav_point:Array[Area3D]=thisNPC.destination_points
 #Autoloaded GlobalTimer
 @onready var global_timer:Timer = GlobalTimer.timer
+@onready var chatme:ChatMe = %ChatMe
 
 var navigation_point:Node
 # Called when the node enters the scene tree for the first time.
@@ -24,22 +25,32 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	pass
 
+# path destination
 func clearnav():
 	navagent.target_position = thisNPC.global_position
 	
 func navto():
 	navagent.target_position = navigation_point.position
 
+# temp schedule
 func global_timeout():
 	if nav_point.size() < 1 : return
 	navigation_point = nav_point[0]
 	navto()
 	pass
 
+# interact actor
+func ret_interact_target() -> NPC:
+	return null
 
+# chat bot
+func process_playertext(readtext:String)-> String:
+	var str := await chatme.react_text(readtext)
+	react(1)
+	return str
 
-func act():
-	statemachine.active_state.act()
+func act(readtext:String):
+	statemachine.active_state.act(readtext)
 
 func react(level:int=0):
 	statemachine.active_state.react(level)

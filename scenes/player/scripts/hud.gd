@@ -11,14 +11,16 @@ extends Control
 @onready var npcarray = %NPCArray
 @onready var chatbotentry = %ChatBotEntry
 @onready var enteredtext = %EnteredText
+@onready var npcdialog = %NPCDialog
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if !(visualroot || cameraroot):queue_free()
 	if !actor:queue_free()
+	if !(visualroot || cameraroot):queue_free()
 	if !statemachine:queue_free()
 	if !actorcontroller:queue_free()
-	chatbotentry.text_submitted.connect(disp_entered_text)
+	chatbotentry.text_submitted.connect(entered_text)
+	actor.targetnametohud.connect(npc_name_set)
 	#chatbotentry.text_submitted.connect(actorcontroller.act)
 	pass # Replace with function body.
 
@@ -60,10 +62,15 @@ func disp_interactable_NPCArray():
 		names
 	)
 
-func disp_entered_text(new_text:String):
+func entered_text(new_text:String):
 	enteredtext.text = new_text
 	chatbotentry.text= ""
-	actorcontroller.act()
+	actorcontroller.act(new_text)
+	var response = await actor.current_target.actorcontroller.process_playertext(new_text)
+	npcdialog.text = response
+
+func npc_name_set(target_name:String):
+	npcdialog.get_parent().text = target_name
 
 func snap_to(val):
 	return snapped(val,0.001)

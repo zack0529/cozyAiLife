@@ -51,6 +51,7 @@ script = ExtResource("4_hs7gc")
 shape = SubResource("CylinderShape3D_of1ua")
 
 [node name="ChatMe" type="Node" parent="." unique_id=1159897057]
+unique_name_in_owner = true
 script = ExtResource("5_k8hcv")
 
 [connection signal="body_entered" from="DetectNPC" to="." method="_on_detect_npc_body_entered"]

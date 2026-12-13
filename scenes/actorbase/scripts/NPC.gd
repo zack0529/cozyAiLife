@@ -40,14 +40,18 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	interact()
 	move(delta)
+	jump(delta)
+	move_and_slide()
 
+# common funcs
 func interact():
 	interact_target_NPC()
 
 func move(delta:float):
-	jump_NPC(delta)
 	move_NPC(delta)
-	move_and_slide()
+
+func jump(delta:float):
+	jump_NPC(delta)
 
 # maybe when I figure out
 func jump_NPC(delta:float): pass
@@ -99,12 +103,20 @@ func face_target(target:NPC):
 
 func free_target():
 	current_target=null
+	actor_is_interacting=false
+
+signal targetnametohud
 	
 func interact_target_NPC():
 	if !is_on_floor():return
-	if !current_target:return
-	face_target(current_target)
-	actor_is_interacting=true
+	if !current_target:
+		current_target = actorcontroller.ret_interact_target()
+		if !current_target: return
+		actor_is_interacting=true
+		current_target.actor_is_interacting = true
+		current_target.current_target = self
+	if current_target:
+		face_target(current_target)
 	
 
 # is this character supposed to be randomly made

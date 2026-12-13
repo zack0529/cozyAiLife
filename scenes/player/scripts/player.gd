@@ -10,25 +10,32 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	pass
 	interact()
 	move(delta)
+	jump(delta)
+	move_and_slide()
 
 # override
 func move(delta:float):
 	if player_in_control:
 		move_player(delta)
-		jump_player(delta)
 	else:
 		move_NPC(delta)
+
+func jump(delta:float):
+	if player_in_control:
+		jump_player(delta)
+	else:
 		jump_NPC(delta)
-	move_and_slide()
 
 func interact():
 	if player_in_control:
 		interact_target_player()
 	else:
 		interact_target_NPC()
-	
+
+# player variants	
 func jump_player(delta:float):
 	# Handle jump.
 	if hold_jump || hold_input:
@@ -84,6 +91,7 @@ func interact_target_player():
 		current_target.current_target = self
 		actor_is_interacting=true
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		targetnametohud.emit(current_target.name)
 	if current_target:
 		face_target(current_target)
 	

@@ -116,3 +116,19 @@ offset_bottom = 47.0
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="NPCName" type="Label" parent="." unique_id=297671699]
+layout_mode = 0
+offset_top = 193.0
+offset_right = 139.0
+offset_bottom = 216.0
+
+[node name="NPCDialog" type="Label" parent="NPCName" unique_id=2019100473]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 24.0
+offset_right = 301.0
+offset_bottom = 127.0
+autowrap_mode = 3

@@ -20,7 +20,7 @@ func physics_update(delta: float) -> void:
 	pass
 
 # override just in case
-func act():pass
+func act(readtext:String=""):pass
 func react(reactlevel:int=0):pass
 
 # shouldn't be overridden in most cases

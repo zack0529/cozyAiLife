@@ -2,14 +2,14 @@ extends State
 
 @export var idle_state:State
 
+#var current_target:NPC
 func enter_state(actor:NPC):
 	anim_travel_to('Interact')
 	interact_travel("Idle")
-	#await test_wait()
+	#current_target= this_actor.current_target
 
 func exit_state():
 	this_actor.free_target()
-	this_actor.actor_is_interacting=false
 
 # per frame
 func update(delta: float) -> void:
@@ -23,10 +23,11 @@ func interact_travel(anim:String):
 	this_anim_controller.interact_travel(anim)
 
 # animations need to ping pong between actors to simulate dialog
-func act():
+func act(readtext:String=""):
 	interact_travel("Talk")
 	#wait for reaction
-	test_wait()
+	#await test_wait(3.0)
+	# make target react
 	
 func react(reactlevel:int=0):
 	match reactlevel:
