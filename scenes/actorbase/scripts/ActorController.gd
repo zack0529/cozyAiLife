@@ -46,7 +46,8 @@ func ret_interact_target() -> NPC:
 # chat bot
 func process_playertext(readtext:String)-> String:
 	var str := await chatme.react_text(readtext)
-	react(1)
+	var reaction = await chatme.pos_or_neg()
+	react(reaction)
 	return str
 
 func act(readtext:String):

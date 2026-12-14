@@ -60,7 +60,7 @@ func move_player(delta:float):
 	
 	# move relative to camera's rotation, not itself
 	var direction := (cameraroot.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction && !hold_input:
+	if direction:
 		
 		actor_is_sprinting = Input.is_action_pressed("sprint")
 		
@@ -87,9 +87,9 @@ func interact_target_player():
 		# first in array for now. need to create an algorithm for it
 		current_target = current_interactable_npc[0]
 		# look at me
-		current_target.actor_is_interacting = true
-		current_target.current_target = self
+		lock_target(current_target)
 		actor_is_interacting=true
+		freetarget.connect(current_target.free_target)
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		targetnametohud.emit(current_target.name)
 	if current_target:

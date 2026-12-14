@@ -19,7 +19,7 @@ func update(delta: float) -> void:
 func physics_update(delta: float) -> void:
 	pass
 
-# override just in case
+# overrides
 func act(readtext:String=""):pass
 func react(reactlevel:int=0):pass
 

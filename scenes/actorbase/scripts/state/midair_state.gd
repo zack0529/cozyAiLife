@@ -5,10 +5,10 @@ extends State
 
 func enter_state(actor:NPC):
 	anim_travel_to('MidAir')
-	if this_actor.actor_is_jumping:
-		midair_travel("Jump_Start")
-	else:
-		midair_travel("Jump")
+	#if this_actor.actor_is_jumping:
+		#midair_travel("Jump_Start")
+	#else:
+	midair_travel("Jump")
 	this_actor.actor_is_jumping=false
 	this_actor.hold_jump=true
 
@@ -22,6 +22,8 @@ func update(delta: float) -> void:
 			switch_state.emit(idle_state)
 		else:
 			switch_state.emit(move_state)
+func physics_update(delta: float) -> void:
+	pass
 
 func midair_travel(anim:String):
 	this_anim_controller.midair_travel(anim)

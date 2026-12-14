@@ -38,6 +38,7 @@ func _process(delta: float) -> void:
 	pass
 
 func _physics_process(delta: float) -> void:
+	pass
 	interact()
 	move(delta)
 	jump(delta)
@@ -75,7 +76,7 @@ func move_NPC(delta:float):
 	var loc_pos := dest - global_position
 	var input_dir = loc_pos.normalized()
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.z)).normalized()
-	if direction && !hold_input:
+	if direction:
 		walk_sprint()
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
@@ -101,11 +102,24 @@ func face_target(target:NPC):
 	var target_deg = Vector2(direction.x,-direction.z).angle() + offset_deg
 	visualroot.rotation.y = clamp360(current_deg,target_deg)
 
+func engage_target(target:NPC):
+	target.actor_is_interacting = true
+	target.current_target = self
+
+signal freetarget
+
+func lock_target(target:NPC):
+	target.freetarget.connect(free_target)
+	target.actor_is_interacting = true
+	target.current_target = self
+
 func free_target():
+	#freetarget.emit()
+	current_target.freetarget.disconnect(free_target)
 	current_target=null
 	actor_is_interacting=false
 
-signal targetnametohud
+signal targetnametohud(target_name:String)
 	
 func interact_target_NPC():
 	if !is_on_floor():return
@@ -113,8 +127,8 @@ func interact_target_NPC():
 		current_target = actorcontroller.ret_interact_target()
 		if !current_target: return
 		actor_is_interacting=true
-		current_target.actor_is_interacting = true
-		current_target.current_target = self
+		freetarget.connect(current_target.free_target)
+		lock_target(current_target)
 	if current_target:
 		face_target(current_target)
 	

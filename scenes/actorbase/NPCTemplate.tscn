@@ -50,8 +50,9 @@ script = ExtResource("4_hs7gc")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectNPC" unique_id=1835398358]
 shape = SubResource("CylinderShape3D_of1ua")
 
-[node name="ChatMe" type="Node" parent="." unique_id=1159897057]
+[node name="ChatMe" type="Node" parent="." unique_id=934973398]
 unique_name_in_owner = true
 script = ExtResource("5_k8hcv")
+metadata/_custom_type_script = "uid://b3j2nrcxexy6s"
 
 [connection signal="body_entered" from="DetectNPC" to="." method="_on_detect_npc_body_entered"]

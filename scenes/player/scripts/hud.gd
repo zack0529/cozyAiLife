@@ -5,6 +5,7 @@ extends Control
 @onready var cameraroot:Node3D = %cameraroot #actor.get_node('cameraroot')
 @onready var statemachine:StateMachine = %StateMachine
 @onready var actorcontroller:ActorController = %ActorController
+
 @onready var XYZ = %XYZ
 @onready var Rot = %Rot
 @onready var activestate = %ActiveState
@@ -12,6 +13,7 @@ extends Control
 @onready var chatbotentry = %ChatBotEntry
 @onready var enteredtext = %EnteredText
 @onready var npcdialog = %NPCDialog
+@onready var exitbtn = %ExitButton
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,6 +22,7 @@ func _ready() -> void:
 	if !statemachine:queue_free()
 	if !actorcontroller:queue_free()
 	chatbotentry.text_submitted.connect(entered_text)
+	exitbtn.pressed.connect(exit_dialog)
 	actor.targetnametohud.connect(npc_name_set)
 	#chatbotentry.text_submitted.connect(actorcontroller.act)
 	pass # Replace with function body.
@@ -62,15 +65,29 @@ func disp_interactable_NPCArray():
 		names
 	)
 
+var canchat = true
 func entered_text(new_text:String):
+	if !canchat:return
+	if !actor.current_target:return
 	enteredtext.text = new_text
 	chatbotentry.text= ""
 	actorcontroller.act(new_text)
 	var response = await actor.current_target.actorcontroller.process_playertext(new_text)
 	npcdialog.text = response
+	canchat=true
+
+func exit_dialog():
+	if !canchat:return
+	if !actor.current_target:return
+	actor.current_target.freetarget.emit()
+	actor.freetarget.emit()
+	npcdialog.text = ""
+	npcdialog.get_parent().text = ""
+	enteredtext.text = ""
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func npc_name_set(target_name:String):
 	npcdialog.get_parent().text = target_name
 
 func snap_to(val):
-	return snapped(val,0.001)
+	return snapped(val,0.01)

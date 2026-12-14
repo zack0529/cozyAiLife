@@ -12,27 +12,6 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_qpsba")
 
-[node name="ChatBotEntry" type="LineEdit" parent="." unique_id=1176017934]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -303.0
-offset_top = 193.0
-offset_right = -6.1035156e-05
-offset_bottom = 224.0
-grow_horizontal = 0
-placeholder_text = "What do I want to say?"
-
-[node name="EnteredText" type="Label" parent="ChatBotEntry" unique_id=1752377131]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 1.0
-offset_top = 38.0
-offset_right = 117.0
-offset_bottom = 61.0
-
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=796432369]
 layout_mode = 1
 anchors_preset = 8
@@ -48,6 +27,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Global Location" type="Label" parent="." unique_id=452597359]
+visible = false
 layout_mode = 0
 offset_right = 148.0
 offset_bottom = 23.0
@@ -65,6 +45,7 @@ Y:
 Z:"
 
 [node name="Model Rotatation" type="Label" parent="." unique_id=851531240]
+visible = false
 layout_mode = 0
 offset_left = 163.0
 offset_right = 298.0
@@ -81,6 +62,7 @@ offset_bottom = 46.0
 text = "Rot:"
 
 [node name="State" type="Label" parent="." unique_id=92774838]
+visible = false
 layout_mode = 0
 offset_left = 331.0
 offset_top = 1.0
@@ -102,7 +84,7 @@ offset_left = 464.0
 offset_top = 2.0
 offset_right = 603.0
 offset_bottom = 25.0
-text = "Interactable NPCs"
+text = "Interactable NPC"
 
 [node name="NPCArray" type="Label" parent="NPC" unique_id=1962700177]
 unique_name_in_owner = true
@@ -132,3 +114,39 @@ offset_top = 24.0
 offset_right = 301.0
 offset_bottom = 127.0
 autowrap_mode = 3
+
+[node name="ChatBotEntry" type="LineEdit" parent="." unique_id=1176017934]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -303.0
+offset_top = 193.0
+offset_right = -6.1035156e-05
+offset_bottom = 224.0
+grow_horizontal = 0
+placeholder_text = "What do I want to say?"
+
+[node name="EnteredText" type="Label" parent="ChatBotEntry" unique_id=1752377131]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -302.99994
+offset_top = 36.0
+offset_bottom = 59.0
+grow_horizontal = 0
+
+[node name="ExitButton" type="Button" parent="." unique_id=1261657984]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -72.0
+offset_top = 160.0
+offset_bottom = 191.0
+grow_horizontal = 0
+text = "Exit"

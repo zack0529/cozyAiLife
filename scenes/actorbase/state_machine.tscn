@@ -7,9 +7,10 @@
 [ext_resource type="Script" uid="uid://c1lfur8dnx7rt" path="res://scenes/actorbase/scripts/state/midair_state.gd" id="5_4txdi"]
 [ext_resource type="Script" uid="uid://cwomm28x8dn3b" path="res://scenes/actorbase/scripts/state/interact_state.gd" id="6_whhbe"]
 
-[node name="StateMachine" type="Node" unique_id=862631415 node_paths=PackedStringArray("initial_state")]
+[node name="StateMachine" type="Node" unique_id=1173215048 node_paths=PackedStringArray("initial_state")]
 script = ExtResource("1_865tg")
 initial_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://6tkqxr2hget1"
 
 [node name="Idle" type="Node" parent="." unique_id=180803013 node_paths=PackedStringArray("move_state", "midair_state", "interact_state")]
 script = ExtResource("2_neoc5")
