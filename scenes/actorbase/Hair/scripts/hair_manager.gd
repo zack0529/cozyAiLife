@@ -67,7 +67,7 @@ func display_hair_random() -> bool :
 	return true
 
 func display_hair_by_index(i:int) -> bool :
-	if i<0 || i> hairstyles.size(): return false
+	if i<0 || i>=hairstyles.size(): return false
 	var hair:Hairstyle = hairstyles[i]
 	if !hair:
 		return false
@@ -111,11 +111,6 @@ func color_swap(new_color:Color=Color()):
 	if hair_color==new_color:return
 	eyebrow_tint.albedo_color = new_color
 	colorswap.emit(new_color)
-
-func generate_hair_tint(new_color:Color):
-	hair_tint = StandardMaterial3D.new()
-	hair_tint.transparency = StandardMaterial3D.TRANSPARENCY_ALPHA
-	hair_tint.albedo_color = new_color
 
 func premade(hair_array:Array[HairMesh]):
 	for i:HairMesh in hair_array:

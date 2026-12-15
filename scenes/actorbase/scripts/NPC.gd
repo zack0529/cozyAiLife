@@ -1,21 +1,21 @@
 class_name NPC extends CharacterBody3D
 
 # main purpose
-# hold node/information to pass down to children
-# execute functions in appropriate moments
 
 # nodes
 @export var visual_actor:BodyBase
 @onready var visualroot:Node3D = %visualroot
 @onready var actorcontroller:ActorController = %ActorController
 @onready var navagent:NavigationAgent3D = %NavigationAgent3D
+@onready var statemachine:StateMachine = %StateMachine
 
 # variables
 @export var SPEED := 5.0
 @export var JUMP_VELOCITY := 4.5
 @export var random_appearance:bool = true
 @export var destination_points:Array[Area3D]
-
+# 0 is male, # 1 is female
+@export var bodybaseArray:Array[BodyBase_Resource]=[]
 
 # when inputs needs to be paused
 var hold_input:bool:
@@ -164,10 +164,19 @@ func hold_jump_timer():
 	await get_tree().create_timer(0.3).timeout
 	hold_jump=false
 
-func _on_detect_npc_body_entered(body: Node3D) -> void:
-	pass # Replace with function body.	
+func bodyswap(i:int): # 0 for male, #1 for female
+	if i<0 || i>=bodybaseArray.size():return
+	var oldbody:BodyBase = visual_actor
+	var newbody:BodyBase = bodybaseArray[i].body.instantiate()
+	visualroot.add_child(newbody)
+	visual_actor = newbody
+	oldbody.queue_free()
+	pass
 
 var current_interactable_npc:Array[NPC]	
 var current_target:NPC
 func npc_detection(npc:Array[NPC]) -> void:
 	current_interactable_npc = npc
+
+func _on_detect_npc_body_entered(body: Node3D) -> void:
+	pass # Replace with function body.	

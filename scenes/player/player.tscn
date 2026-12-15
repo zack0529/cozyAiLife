@@ -254,24 +254,24 @@ random_appearance = false
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
 [node name="GeneralSkeleton" parent="visualroot/MaleBase/Armature" parent_id_path=PackedInt32Array(1359362017, 1572072276) index="0" unique_id=289012567]
-bones/1/position = Vector3(0.005484633, 0.907448, -0.08993645)
-bones/1/rotation = Quaternion(-0.04352364, -0.115903, -0.0050837114, 0.99229354)
-bones/3/rotation = Quaternion(0.094360605, 0.00011311649, 0.000252878, 0.9955381)
-bones/4/rotation = Quaternion(0.09437931, 0.00032217652, 0.00024621582, 0.9955363)
-bones/5/rotation = Quaternion(0.4887328, 0.52619267, 0.5267724, -0.45472252)
-bones/6/rotation = Quaternion(-0.058289967, 0.818287, -0.571763, 0.009793187)
-bones/7/rotation = Quaternion(0.19240017, -0.65280515, 0.18668032, 0.70850426)
-bones/29/rotation = Quaternion(0.54094934, -0.47421485, -0.47494546, -0.50687385)
-bones/30/rotation = Quaternion(0.086406976, 0.82421243, -0.5595677, -0.0095844045)
-bones/31/rotation = Quaternion(0.29168504, 0.54443836, -0.20555697, 0.7591133)
-bones/53/rotation = Quaternion(-0.09437927, -0.00021797484, -0.0002594728, 0.99553627)
-bones/54/rotation = Quaternion(0.07994785, 0.09576833, 0.0073632877, 0.99216056)
-bones/55/rotation = Quaternion(-0.0007829076, 0.12771146, 0.98547465, -0.111933134)
-bones/56/rotation = Quaternion(0.016914334, 0.9814656, -0.1541916, 0.112535484)
-bones/57/rotation = Quaternion(-0.09449206, 0.7276743, -0.679354, 0.00627504)
-bones/60/rotation = Quaternion(0.00082811574, -0.10394496, 0.9875107, 0.11839515)
-bones/61/rotation = Quaternion(-0.03184003, 0.92843235, -0.08889267, -0.35930172)
-bones/62/rotation = Quaternion(0.17144676, 0.6438224, -0.74571717, -0.0022102015)
+bones/1/position = Vector3(0.003221235, 0.90072095, -0.09052906)
+bones/1/rotation = Quaternion(-0.03920796, -0.11592403, -0.004579628, 0.9924735)
+bones/3/rotation = Quaternion(0.08699042, 0.000111160785, 0.00025681313, 0.9962092)
+bones/4/rotation = Quaternion(0.08699038, 0.00031615645, 0.00025026657, 0.9962091)
+bones/5/rotation = Quaternion(0.5008823, 0.5219575, 0.5304956, -0.441873)
+bones/6/rotation = Quaternion(-0.019993244, 0.8244832, -0.5654503, 0.009685168)
+bones/7/rotation = Quaternion(0.15753792, -0.6844503, 0.16628425, 0.69214106)
+bones/29/rotation = Quaternion(0.55286914, -0.47144514, -0.47724798, -0.49427703)
+bones/30/rotation = Quaternion(0.07454814, 0.82222927, -0.5641704, -0.009663314)
+bones/31/rotation = Quaternion(0.28964624, 0.5514198, -0.20833877, 0.75407976)
+bones/53/rotation = Quaternion(-0.08699042, -0.00021396339, -0.00026250596, 0.9962091)
+bones/54/rotation = Quaternion(0.04651155, 0.0953006, 0.011995967, 0.99428904)
+bones/55/rotation = Quaternion(-0.0008256624, 0.15116265, 0.9814352, -0.11804385)
+bones/56/rotation = Quaternion(0.020773694, 0.9752523, -0.19058186, 0.11013713)
+bones/57/rotation = Quaternion(-0.09589534, 0.7159296, -0.6915276, 0.0062012747)
+bones/60/rotation = Quaternion(0.0009535873, -0.07977682, 0.9874452, 0.13633381)
+bones/61/rotation = Quaternion(-0.050531212, 0.9237889, -0.13885732, -0.35324112)
+bones/62/rotation = Quaternion(0.17122616, 0.623253, -0.7630423, 0.0019830326)
 
 [node name="Eyebrows" parent="visualroot/MaleBase/Armature/GeneralSkeleton" index="6" unique_id=2124143147]
 material_overlay = SubResource("StandardMaterial3D_h17s1")
@@ -305,7 +305,7 @@ unique_name_in_owner = true
 [node name="DetectNPC" parent="." index="7" unique_id=1276496065]
 collision_mask = 4
 
-[node name="ChatMe" parent="." index="8" unique_id=1159897057]
+[node name="ChatMe" parent="." index="8" unique_id=934973398]
 script = ExtResource("9_5gtgg")
 
 [editable path="visualroot/MaleBase"]

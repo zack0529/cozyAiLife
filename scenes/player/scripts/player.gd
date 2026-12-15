@@ -96,13 +96,12 @@ func interact_target_player():
 		face_target(current_target)
 	
 # debug test
-
 func _input(event:InputEvent):
-	visual_actor.hairmanager_test_event(event)
+	pass
+	#visual_actor.hairmanager_test_event(event)
+	#if event.is_action_pressed("body_swap"):bodyswap(1)
 
 func _on_detect_npc_body_entered(body: Node3D) -> void:
 	pass
-	#if get_parent() == body:return
-	#print(body.name)
 	
 	

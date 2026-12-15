@@ -12,17 +12,17 @@
 [node name="FemaleBase" unique_id=2055476156 instance=ExtResource("1_fwu3l")]
 script = ExtResource("2_1qg2j")
 
-[node name="Armature" parent="." index="0" unique_id=288152583]
+[node name="Armature" parent="." index="0" unique_id=1982741404]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
 
-[node name="GeneralSkeleton" parent="Armature" index="0" unique_id=336440497]
-bones/1/position = Vector3(0.0021557412, 0.88305974, -0.08960072)
-bones/1/rotation = Quaternion(-0.034057476, -0.11594624, -0.0039780275, 0.9926635)
-bones/3/rotation = Quaternion(0.09526814, 0.000113352085, 0.0002524107, 0.9954517)
-bones/4/rotation = Quaternion(0.095268145, 0.0003228905, 0.00024572868, 0.99545157)
-bones/5/rotation = Quaternion(0.50300735, 0.52119184, 0.5311334, -0.4395907)
-bones/6/rotation = Quaternion(-0.0122061055, 0.82580495, -0.563741, 0.009655925)
-bones/7/rotation = Quaternion(0.15998103, -0.6885196, 0.17126444, 0.68630564)
+[node name="GeneralSkeleton" parent="Armature" index="0" unique_id=484181834]
+bones/1/position = Vector3(0.005404642, 0.891204, -0.08817357)
+bones/1/rotation = Quaternion(-0.044463348, -0.115898125, -0.005193478, 0.9922518)
+bones/3/rotation = Quaternion(0.0929134, 0.0001127442, 0.00025364742, 0.99567425)
+bones/4/rotation = Quaternion(0.092928074, 0.00032099808, 0.0002470454, 0.9956728)
+bones/5/rotation = Quaternion(0.48819196, 0.52637565, 0.5266036, -0.45528683)
+bones/6/rotation = Quaternion(-0.060247507, 0.8179843, -0.571993, 0.009797264)
+bones/7/rotation = Quaternion(0.19219346, -0.65167177, 0.18578944, 0.7098365)
 bones/8/rotation = Quaternion(0.09913024, 0.70686626, 0.0629003, 0.69753635)
 bones/9/rotation = Quaternion(0.6295969, -4.0978193e-08, -4.61936e-06, 0.77692205)
 bones/10/rotation = Quaternion(0.62334186, 2.9802322e-08, -4.261732e-06, 0.78194946)
@@ -39,9 +39,9 @@ bones/23/rotation = Quaternion(0.6228982, -0.023505477, -4.5001498e-06, 0.781949
 bones/25/rotation = Quaternion(-0.123819165, 0.7195233, 0.2018354, 0.65285325)
 bones/26/rotation = Quaternion(0.18180694, 0.11012423, 0.060063303, 0.9753006)
 bones/27/rotation = Quaternion(0.5994299, 0.27396563, 0.19463211, 0.7264606)
-bones/29/rotation = Quaternion(0.55495363, -0.47094125, -0.47763854, -0.49203897)
-bones/30/rotation = Quaternion(0.060709707, 0.8199364, -0.5691429, -0.009748375)
-bones/31/rotation = Quaternion(0.28725755, 0.5594345, -0.21153347, 0.74817765)
+bones/29/rotation = Quaternion(0.54041857, -0.47433388, -0.47484016, -0.507427)
+bones/30/rotation = Quaternion(0.08860208, 0.8245812, -0.55868065, -0.00956929)
+bones/31/rotation = Quaternion(0.29206005, 0.5431397, -0.20503975, 0.76003885)
 bones/32/rotation = Quaternion(0.12024976, -0.69903094, -0.056890074, 0.702609)
 bones/33/rotation = Quaternion(0.6295971, 3.7252903e-08, 4.172325e-06, 0.7769218)
 bones/34/rotation = Quaternion(0.62334144, 1.825392e-07, 4.470348e-06, 0.7819497)
@@ -58,18 +58,18 @@ bones/47/rotation = Quaternion(0.6228987, 0.02350526, 4.1723247e-06, 0.7819493)
 bones/49/rotation = Quaternion(-0.12381923, -0.7195234, -0.2018356, 0.6528533)
 bones/50/rotation = Quaternion(0.18180703, -0.11012423, -0.060063303, 0.97530067)
 bones/51/rotation = Quaternion(0.5994302, -0.2739653, -0.19463223, 0.7264605)
-bones/53/rotation = Quaternion(-0.09525566, -0.00021843352, -0.0002591084, 0.9954529)
-bones/54/rotation = Quaternion(0.043769848, 0.09545558, 0.010675092, 0.9944136)
-bones/55/rotation = Quaternion(-0.00083713565, 0.160495, 0.97975314, -0.11968531)
-bones/56/rotation = Quaternion(0.021511776, 0.9738906, -0.1975791, 0.109712794)
-bones/57/rotation = Quaternion(-0.09625046, 0.71395266, -0.69351375, 0.0067814263)
+bones/53/rotation = Quaternion(-0.09292805, -0.00021717115, -0.00026006854, 0.9956728)
+bones/54/rotation = Quaternion(0.08037505, 0.09574979, 0.007600858, 0.9921261)
+bones/55/rotation = Quaternion(-0.0007805483, 0.12549551, 0.98579776, -0.111593574)
+bones/56/rotation = Quaternion(0.016652822, 0.98182774, -0.15180278, 0.1126632)
+bones/57/rotation = Quaternion(-0.09449043, 0.7284093, -0.67856634, 0.0062801554)
 bones/58/rotation = Quaternion(4.664862e-08, 1, 5.9604645e-08, 2.7766912e-08)
-bones/60/rotation = Quaternion(0.0009784299, -0.06990703, 0.9876962, 0.1398868)
-bones/61/rotation = Quaternion(-0.054773014, 0.9222153, -0.15020075, -0.35207778)
-bones/62/rotation = Quaternion(0.17067777, 0.61869854, -0.76685905, 0.0029226097)
+bones/60/rotation = Quaternion(0.000818587, -0.10636201, 0.9874157, 0.117033474)
+bones/61/rotation = Quaternion(-0.03046055, 0.92867196, -0.08525907, -0.3596826)
+bones/62/rotation = Quaternion(0.17148298, 0.6452316, -0.74448884, -0.0024804557)
 bones/63/rotation = Quaternion(-6.703263e-08, 1, 8.940697e-08, 2.1454163e-09)
 
-[node name="Eyebrows" parent="Armature/GeneralSkeleton" index="6" unique_id=1123560075]
+[node name="Eyebrows" parent="Armature/GeneralSkeleton" index="6" unique_id=842839617]
 unique_name_in_owner = true
 
 [node name="HairManager" type="Node" parent="." index="1" unique_id=1807539238]

@@ -21,7 +21,7 @@ func physics_update(delta: float) -> void:
 	pass
 
 func interact_travel(anim:String):
-	this_anim_controller.interact_travel(anim)
+	this_anim_controller().interact_travel(anim)
 
 # animations need to ping pong between actors to simulate dialog
 func act(readtext:String=""):

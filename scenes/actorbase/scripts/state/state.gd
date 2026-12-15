@@ -3,7 +3,6 @@ class_name State extends Node
 signal switch_state(state:State)
 
 var this_actor:NPC
-var this_anim_controller:AnimController
 
 func enter_state(actor:NPC):
 	pass
@@ -26,8 +25,10 @@ func react(reactlevel:int=0):pass
 # shouldn't be overridden in most cases
 func prep_state(actor:NPC):
 	this_actor = actor
-	this_anim_controller = this_actor.visual_actor.anim_controller
 
 func anim_travel_to(anim:String):
-	this_anim_controller.travel_state(anim)
+	this_anim_controller().travel_state(anim)
+	
+func this_anim_controller()-> AnimController:
+	return this_actor.visual_actor.anim_controller
 		

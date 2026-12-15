@@ -1,7 +1,7 @@
 class_name StateMachine extends Node
 
 @export var initial_state:State
-@export var actor:NPC	# could be player or actor
+@onready var actor:NPC = get_parent()	# NPC/Player
 
 var active_state:State:
 	set(new_value):
@@ -14,6 +14,11 @@ var active_state:State:
 func _ready() -> void:
 	for child_state:State in get_children():
 		child_state.switch_state.connect(change_state)
+		child_state.prep_state(actor)
+	change_state(initial_state)
+
+func ready():
+	for child_state:State in get_children():
 		child_state.prep_state(actor)
 	change_state(initial_state)
 

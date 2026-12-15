@@ -26,9 +26,9 @@ func physics_update(delta: float) -> void:
 	pass
 
 func midair_travel(anim:String):
-	this_anim_controller.midair_travel(anim)
+	this_anim_controller().midair_travel(anim)
 func midair_start(anim:String):
-	this_anim_controller.midair_start(anim)	
+	this_anim_controller().midair_start(anim)	
 #debug func	
 func midair_current_node():
-	this_anim_controller.midair_current_node()
+	this_anim_controller().midair_current_node()
